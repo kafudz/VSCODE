@@ -1,0 +1,118 @@
+# MyTheme - GTK 2 dark
+# Same palette as the GTK3/GTK4 sheets. GTK2 needs a theme engine for rounded
+# corners, so only flatness, spacing and colours are applied here.
+
+style "mytheme-default" {
+  bg[NORMAL]      = "#121314"
+  bg[PRELIGHT]    = "#232323"
+  bg[ACTIVE]      = "#282828"
+  bg[SELECTED]    = "#40332a"
+  bg[INSENSITIVE] = "#1f1f1f"
+
+  fg[NORMAL]      = "#ededed"
+  fg[PRELIGHT]    = "#ededed"
+  fg[ACTIVE]      = "#ededed"
+  fg[SELECTED]    = "#ededed"
+  fg[INSENSITIVE] = "#a0a0a0"
+
+  base[NORMAL]      = "#121314"
+  base[PRELIGHT]    = "#1f1f1f"
+  base[ACTIVE]      = "#282828"
+  base[SELECTED]    = "#40332a"
+  base[INSENSITIVE] = "#1f1f1f"
+
+  text[NORMAL]      = "#ededed"
+  text[PRELIGHT]    = "#ededed"
+  text[ACTIVE]      = "#ededed"
+  text[SELECTED]    = "#ededed"
+  text[INSENSITIVE] = "#a0a0a0"
+
+  xthickness = 1
+  ythickness = 1
+
+  GtkWidget::cursor-color           = "#fab283"
+  GtkWidget::secondary-cursor-color = "#a0a0a0"
+  GtkWidget::link-color             = "#fab283"
+  GtkWidget::visited-link-color     = "#fab283"
+}
+
+style "mytheme-button" = "mytheme-default" {
+  bg[NORMAL]   = "#232323"
+  bg[PRELIGHT] = "#303030"
+  bg[ACTIVE]   = "#393939"
+
+  GtkButton::inner-border = { 8, 8, 3, 3 }
+}
+
+style "mytheme-entry" = "mytheme-default" {
+  bg[NORMAL]   = "#121314"
+  base[NORMAL] = "#121314"
+
+  GtkEntry::inner-border = { 8, 8, 5, 5 }
+}
+
+style "mytheme-menu" = "mytheme-default" {
+  bg[NORMAL]   = "#1f1f1f"
+  bg[PRELIGHT] = "#2c2c2c"
+  bg[SELECTED] = "#2c2c2c"
+
+  xthickness = 2
+  ythickness = 2
+}
+
+style "mytheme-bar" = "mytheme-default" {
+  bg[NORMAL] = "#1f1f1f"
+
+  GtkMenuBar::shadow-type = GTK_SHADOW_NONE
+  GtkToolbar::shadow-type = GTK_SHADOW_NONE
+}
+
+style "mytheme-tree" = "mytheme-default" {
+  ythickness = 4
+}
+
+style "mytheme-statusbar" = "mytheme-default" {
+  bg[NORMAL] = "#1f1f1f"
+  xthickness = 1
+  ythickness = 1
+  GtkStatusbar::shadow-type = GTK_SHADOW_NONE
+}
+
+style "mytheme-scrollbar" = "mytheme-default" {
+  bg[NORMAL]   = "#3a3a3a"
+  bg[PRELIGHT] = "#5c5c5c"
+  bg[ACTIVE]   = "#121314"
+
+  GtkScrollbar::has-backward-stepper           = 0
+  GtkScrollbar::has-forward-stepper            = 0
+  GtkScrollbar::has-secondary-backward-stepper = 0
+  GtkScrollbar::has-secondary-forward-stepper  = 0
+  GtkScrollbar::min-slider-length              = 24
+  GtkRange::slider-width                       = 6
+  GtkRange::trough-border                      = 0
+  GtkRange::stepper-size                       = 0
+  GtkRange::stepper-spacing                    = 0
+}
+
+style "mytheme-progress" = "mytheme-default" {
+  bg[SELECTED] = "#fab283"
+  fg[SELECTED] = "#121314"
+}
+
+style "mytheme-tooltip" = "mytheme-default" {
+  bg[NORMAL] = "#232323"
+}
+
+class "GtkWidget" style "mytheme-default"
+class "GtkButton" style "mytheme-button"
+class "GtkEntry" style "mytheme-entry"
+class "GtkTextView" style "mytheme-entry"
+class "GtkMenu" style "mytheme-menu"
+class "GtkMenuItem" style "mytheme-menu"
+class "GtkMenuBar" style "mytheme-bar"
+class "GtkToolbar" style "mytheme-bar"
+class "GtkTreeView" style "mytheme-tree"
+class "GtkStatusbar" style "mytheme-statusbar"
+class "GtkScrollbar" style "mytheme-scrollbar"
+class "GtkProgressBar" style "mytheme-progress"
+widget "gtk-tooltip*" style "mytheme-tooltip"

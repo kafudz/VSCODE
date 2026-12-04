@@ -1,0 +1,633 @@
+/*
+ * MyTheme - GTK 4 stylesheet
+ * Dark variant. Base colour: #121314.
+ * Fluent-inspired shapes (4px controls, 8px overlays, translucent hover tints,
+ * accent indicators); base colours unchanged.
+ * Widget node names follow GTK4 conventions (window, headerbar, row, ...).
+ * The light variant is generated in gtk-light.css by remapping the colours.
+ */
+
+@define-color my_base #121314;
+@define-color my_surface #1f1f1f;
+@define-color my_surface_hi #232323;
+@define-color my_border #282828;
+@define-color my_fg #ededed;
+@define-color my_fg_dim #a0a0a0;
+@define-color my_accent #fab283;
+@define-color my_accent_fg #121314;
+@define-color my_selected rgba(250, 178, 131, 0.20);
+@define-color my_success #12c905;
+@define-color my_warning #fcd53a;
+@define-color my_error #fc533a;
+@define-color my_addressbar #0c0d0e;
+@define-color my_hover rgba(255, 255, 255, 0.06);
+@define-color my_pressed rgba(255, 255, 255, 0.10);
+@define-color my_scroll #3a3a3a;
+@define-color my_scroll_hover #5c5c5c;
+
+/* Standard GTK named colours, aliased to the palette so that applications whose
+   own stylesheets use @theme_bg_color, @theme_fg_color, ... resolve to this theme.
+   (theme_bg_color is the bar/surface colour, theme_base_color the view colour.) */
+@define-color theme_bg_color @my_surface;
+@define-color theme_fg_color @my_fg;
+@define-color theme_base_color @my_base;
+@define-color theme_text_color @my_fg;
+@define-color theme_selected_bg_color @my_accent;
+@define-color theme_selected_fg_color @my_accent_fg;
+@define-color theme_tooltip_bg_color @my_surface_hi;
+@define-color theme_tooltip_fg_color @my_fg;
+@define-color theme_unfocused_bg_color @my_surface;
+@define-color theme_unfocused_fg_color @my_fg_dim;
+@define-color theme_unfocused_base_color @my_base;
+@define-color theme_unfocused_text_color @my_fg_dim;
+@define-color theme_unfocused_selected_bg_color @my_accent;
+@define-color theme_unfocused_selected_fg_color @my_accent_fg;
+@define-color insensitive_bg_color @my_surface;
+@define-color insensitive_fg_color @my_fg_dim;
+@define-color insensitive_base_color @my_base;
+@define-color borders @my_border;
+@define-color unfocused_borders @my_border;
+@define-color warning_color @my_warning;
+@define-color error_color @my_error;
+@define-color success_color @my_success;
+
+* {
+    font-family: "Roboto", "Inter", "Noto Sans", sans-serif;
+    font-size: 10pt;
+    color: @my_fg;
+    caret-color: @my_accent;
+    -gtk-icon-style: regular;
+    text-shadow: none;
+}
+
+.window,
+.background,
+dialog,
+dialog .content {
+    background-color: @my_base;
+    color: @my_fg;
+}
+
+/* Rounded client-side window corners; maximised/tiled windows stay square */
+window.csd {
+    border-radius: 0;
+}
+
+window.csd.maximized,
+window.csd.fullscreen,
+window.csd.tiled {
+    border-radius: 0;
+}
+
+/* Header bars */
+headerbar,
+.headerbar,
+.titlebar {
+    background-color: @my_surface;
+    color: @my_fg;
+    border-bottom: 1px solid @my_border;
+    padding: 6px 8px;
+}
+
+headerbar:backdrop,
+.headerbar:backdrop,
+.titlebar:backdrop {
+    background-color: @my_base;
+    color: @my_fg_dim;
+}
+
+headerbar .title,
+.headerbar .title,
+.titlebar .title {
+    color: @my_fg;
+    font-weight: bold;
+}
+
+headerbar .subtitle,
+.headerbar .subtitle,
+.titlebar .subtitle {
+    color: @my_fg_dim;
+    font-size: 9pt;
+}
+
+headerbar button,
+.headerbar button,
+.titlebar button {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+/* Toolbars: 1px line separating them from the content below */
+toolbar:not(.inline-toolbar),
+.toolbar:not(.inline-toolbar) {
+    background-color: @my_surface;
+    border-bottom: 1px solid @my_border;
+    padding: 2px 4px;
+}
+
+/* Toolbar + address bar sharing one row: a single line across the whole row */
+.toolbar-row {
+    background-color: @my_surface;
+    border-bottom: 1px solid @my_border;
+    padding: 2px 0;
+}
+
+.toolbar-row toolbar:not(.inline-toolbar),
+.toolbar-row .toolbar:not(.inline-toolbar) {
+    border-bottom: none;
+}
+
+/* Per-pane address bar (dual-pane mode): same bar background and line as the toolbar row, across the full pane width.
+   Scoped to .pane-box > so the bar docked into .toolbar-row (single-pane mode) does not get a second line. */
+.pane-box > .pane-locbox {
+    background-color: @my_surface;
+    border-bottom: 1px solid @my_border;
+    padding: 2px 0;
+}
+
+/* Address bar (location entry): its own background so it stands apart from the bar around it */
+.toolbar-row entry,
+.pane-locbox entry {
+    background-color: @my_addressbar;
+}
+
+/* Buttons: neutral fill; hover/pressed are translucent tints layered over it,
+   flat buttons stay transparent until hovered */
+button,
+.button {
+    background-color: @my_surface_hi;
+    color: @my_fg;
+    border: 1px solid @my_border;
+    border-radius: 0;
+    padding: 5px 12px;
+    min-height: 20px;
+}
+
+button:hover,
+.button:hover {
+    background-image: linear-gradient(@my_hover, @my_hover);
+}
+
+button:active,
+.button:active {
+    background-image: linear-gradient(@my_pressed, @my_pressed);
+}
+
+button:checked,
+.button:checked {
+    background-color: @my_selected;
+    color: @my_fg;
+    border-color: @my_accent;
+}
+
+button:disabled,
+.button:disabled {
+    background-color: @my_surface;
+    background-image: none;
+    color: @my_fg_dim;
+    border-color: @my_border;
+}
+
+button:focus-visible,
+.button:focus-visible {
+    outline: 2px solid @my_accent;
+    outline-offset: 1px;
+}
+
+button.suggested-action,
+.suggested-action {
+    background-color: @my_accent;
+    color: @my_accent_fg;
+    border-color: @my_accent;
+}
+
+button.destructive-action,
+.destructive-action {
+    background-color: @my_error;
+    color: @my_accent_fg;
+    border-color: @my_error;
+}
+
+button.flat,
+.button.flat {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+button.circular,
+.button.circular {
+    border-radius: 0;
+    padding: 4px;
+}
+
+/* Text entries */
+entry,
+.entry,
+spinbutton,
+.spinbutton {
+    background-color: @my_base;
+    color: @my_fg;
+    border: 1px solid @my_border;
+    border-radius: 0;
+    padding: 5px 8px;
+    caret-color: @my_accent;
+}
+
+entry:hover,
+.entry:hover,
+spinbutton:hover {
+    border-color: @my_fg_dim;
+}
+
+entry:focus-within,
+.entry:focus-within,
+spinbutton:focus-within {
+    border-color: @my_border;
+    box-shadow: inset 0 -2px 0 0 @my_accent;
+}
+
+entry:disabled,
+.entry:disabled {
+    background-color: @my_surface;
+    color: @my_fg_dim;
+}
+
+selection,
+:selected {
+    background-color: @my_selected;
+    color: @my_fg;
+}
+
+/* Custom tab strips (GTK4 has no GtkNotebook; Chromium tabs are styled in GTK3) */
+.tab {
+    background-color: transparent;
+    color: @my_fg_dim;
+    border: 1px solid transparent;
+    border-radius: 0;
+    padding: 5px 12px;
+}
+
+.tab:hover {
+    color: @my_fg;
+    background-image: linear-gradient(@my_hover, @my_hover);
+}
+
+.tab:checked {
+    background-color: @my_surface_hi;
+    color: @my_fg;
+    border-color: @my_border;
+    border-bottom-color: @my_surface_hi;
+    box-shadow: inset 0 2px 0 0 @my_accent;
+}
+
+/* Views and rows */
+list,
+.list,
+listview,
+columnview,
+treeview,
+.view,
+row {
+    background-color: @my_base;
+    color: @my_fg;
+}
+
+/* Roomier vertical spacing in panes and lists */
+row,
+listview row,
+columnview row,
+.list row,
+.view {
+    padding: 8px 12px;
+    min-height: 26px;
+}
+
+/* Side panes */
+.sidebar,
+sidebar {
+    background-color: @my_surface;
+    color: @my_fg;
+    border-right: 1px solid @my_border;
+}
+
+.sidebar row,
+.sidebar list,
+.sidebar .list,
+.sidebar listview,
+.sidebar columnview,
+.sidebar .view {
+    padding: 9px 12px;
+    min-height: 28px;
+}
+
+row:hover,
+.list row:hover,
+.view:hover {
+    background-color: @my_surface_hi;
+}
+
+row:selected,
+.list row:selected,
+.view:selected {
+    background-color: @my_selected;
+    color: @my_fg;
+}
+
+.sidebar row,
+.navigation-sidebar row {
+    border-radius: 0;
+    margin: 1px 6px;
+}
+
+/* Fluent selection pill: small accent indicator on the selected sidebar item */
+.sidebar row:selected,
+.navigation-sidebar row:selected {
+    background-image: linear-gradient(@my_accent, @my_accent);
+    background-size: 3px 14px;
+    background-repeat: no-repeat;
+    background-position: 3px 50%;
+}
+
+/* Progress bars */
+progressbar,
+.progressbar,
+progressbar > trough {
+    background-color: @my_surface_hi;
+    border: 1px solid @my_border;
+    border-radius: 0;
+    min-height: 8px;
+}
+
+progressbar > progress,
+progressbar > trough > progress,
+.progressbar > progress {
+    background-color: @my_accent;
+    border-radius: 0;
+}
+
+/* Scales and sliders */
+scale > trough,
+.trough {
+    background-color: @my_surface_hi;
+    border: 1px solid @my_border;
+    border-radius: 0;
+    min-height: 6px;
+}
+
+scale > trough > fill,
+scale > trough > highlight {
+    background-color: @my_accent;
+    border-radius: 0;
+}
+
+scale > trough > slider,
+slider {
+    background-color: @my_fg;
+    border: 2px solid @my_accent;
+    border-radius: 0;
+    min-width: 14px;
+    min-height: 14px;
+}
+
+scale > trough > slider:hover {
+    background-color: @my_accent;
+}
+
+/* Check and radio buttons */
+checkbutton > check,
+radiobutton > radio,
+checkbutton check,
+radiobutton radio,
+button.model check,
+button.model radio {
+    margin-right: 8px;
+    background-color: @my_base;
+    border: 1px solid @my_fg_dim;
+    border-radius: 0;
+    min-width: 16px;
+    min-height: 16px;
+}
+
+checkbutton:hover > check,
+radiobutton:hover > radio,
+checkbutton:hover check,
+radiobutton:hover radio,
+button.model:hover check,
+button.model:hover radio {
+    border-color: @my_accent;
+}
+
+checkbutton:checked > check,
+radiobutton:checked > radio,
+checkbutton:checked check,
+radiobutton:checked radio,
+button.model:checked check,
+button.model:checked radio {
+    background-color: @my_accent;
+    border-color: @my_accent;
+}
+
+radiobutton > radio,
+radiobutton radio {
+    border-radius: 50%;
+}
+
+/* Switches */
+switch,
+.switch {
+    background-color: @my_surface_hi;
+    border: 1px solid @my_fg_dim;
+    border-radius: 0;
+    min-width: 40px;
+    min-height: 20px;
+    padding: 2px;
+}
+
+switch > slider {
+    background-color: @my_fg_dim;
+    border-radius: 0;
+    min-width: 14px;
+    min-height: 14px;
+}
+
+switch:checked,
+.switch:checked {
+    background-color: @my_accent;
+    border-color: @my_accent;
+}
+
+switch:checked > slider {
+    background-color: @my_accent_fg;
+    margin-left: 18px;
+}
+
+/* Menus and popovers */
+menu,
+.menu,
+popover,
+.popover {
+    background-color: @my_surface;
+    color: @my_fg;
+    border: 1px solid @my_border;
+    border-radius: 0;
+    padding: 4px;
+}
+
+/* GTK4 menu items are button.model nodes, not menuitem */
+menuitem,
+.menuitem,
+button.model {
+    background-color: transparent;
+    color: @my_fg;
+    border-radius: 0;
+    padding: 6px 10px;
+}
+
+menuitem:hover,
+.menuitem:hover,
+menuitem:selected,
+button.model:hover,
+button.model:checked {
+    background-image: linear-gradient(@my_hover, @my_hover);
+    color: @my_fg;
+}
+
+/* Tooltips */
+tooltip,
+.tooltip {
+    background-color: @my_surface_hi;
+    color: @my_fg;
+    border: 1px solid @my_border;
+    border-radius: 0;
+    padding: 6px 8px;
+}
+
+/* Scrollbars - hide arrow buttons */
+scrollbar button,
+.scrollbar button,
+scrollbar arrow,
+.scrollbar arrow,
+scrollbar > trough > button,
+scrollbar > trough > arrow,
+scrollbar.up-button,
+scrollbar.down-button,
+scrollbar.left-button,
+scrollbar.right-button {
+    background-image: none;
+    -gtk-icon-source: none;
+    border: none;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* Scrollbars */
+/* Thin pill scrollbars */
+scrollbar,
+.scrollbar,
+scrollbar > trough {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+}
+
+scrollbar slider,
+.scrollbar slider {
+    background-color: @my_scroll;
+    border: none;
+    border-radius: 0;
+    min-width: 6px;
+    min-height: 24px;
+    margin: 1px;
+}
+
+scrollbar slider:hover,
+.scrollbar slider:hover {
+    background-color: @my_scroll_hover;
+}
+
+/* Frames and separators */
+frame,
+.frame {
+    border: 1px solid @my_border;
+    border-radius: 0;
+}
+
+/* Status bar: bordered surface bar */
+.statusbar,
+statusbar,
+.statusbar > border {
+    background-color: @my_surface;
+    color: @my_fg_dim;
+    border: none;
+    border-top: 1px solid @my_border;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 3px 6px;
+    min-height: 0;
+}
+
+/* PCManFM free-space frame inside the status bar stays unboxed */
+.statusbar frame,
+.statusbar .frame,
+.statusbar > frame,
+.statusbar > frame > border {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+separator,
+.separator {
+    background-color: @my_border;
+    min-width: 1px;
+    min-height: 1px;
+}
+
+/* Paned handles: a single 1px divider, no dotted grip */
+paned > separator,
+paned > separator.wide,
+paned > separator.vertical,
+paned > separator.horizontal,
+paned.horizontal > separator,
+paned.vertical > separator,
+paned > separator:hover {
+    background-color: @my_border;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    min-width: 1px;
+    min-height: 1px;
+}
+
+/* Labels, links and semantic colours */
+.dim-label {
+    color: @my_fg_dim;
+}
+
+:link,
+link {
+    color: @my_accent;
+}
+
+:visited {
+    color: @my_accent;
+}
+
+spinner {
+    color: @my_accent;
+}
+
+.success {
+    color: @my_success;
+}
+
+.warning {
+    color: @my_warning;
+}
+
+.error {
+    color: @my_error;
+}

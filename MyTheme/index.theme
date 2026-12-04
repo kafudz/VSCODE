@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=MyTheme
+Comment=Modern GTK2/GTK3/GTK4 theme with light and dark variants
+
+[X-GNOME-Metatheme]
+GtkTheme=MyTheme
+IconTheme=Vimix-white-dark
+CursorTheme=Adwaita
+ButtonLayout=close,minimize,maximize:menu
