@@ -5,7 +5,7 @@ pkgver=r4.dd32a15
 pkgrel=1
 pkgdesc='Minimal GTK2/GTK3/GTK4 theme with dark and light variants (MyTheme, MyTheme-Light)'
 arch=('any')
-url='https://github.com/kafudz/GTK_THEME'
+url='https://github.com/kafudz/VSCODE'
 # The repository ships no LICENSE file yet; replace this once one is added.
 license=('custom')
 makedepends=('git' 'python')

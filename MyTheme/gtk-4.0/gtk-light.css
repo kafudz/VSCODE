@@ -631,3 +631,8 @@ spinner {
 .error {
     color: @my_error;
 }
+
+
+/* Room between each sidebar icon and its label (file chooser places list) */
+placessidebar row image.sidebar-icon:dir(ltr) { padding-right: 12px; margin-right: 4px; }
+placessidebar row image.sidebar-icon:dir(rtl) { padding-left: 12px; margin-left: 4px; }

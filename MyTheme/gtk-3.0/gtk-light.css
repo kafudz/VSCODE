@@ -66,6 +66,9 @@ selection, :selected, .view:selected, treeview.view:selected, row:selected, row:
 .sidebar row, .navigation-sidebar row, placessidebar row { padding: 7px 8px; min-height: 26px; border-radius: 0; margin: 1px 6px; }
 /* Fluent selection pill: small accent indicator on the selected sidebar item */
 .sidebar row:selected, .navigation-sidebar row:selected, placessidebar row:selected { background-image: linear-gradient(@my_accent, @my_accent); background-size: 3px 14px; background-repeat: no-repeat; background-position: 3px 50%; }
+/* Room between each sidebar icon and its label (file chooser places list) */
+placessidebar row image.sidebar-icon:dir(ltr) { padding-right: 12px; margin-right: 4px; }
+placessidebar row image.sidebar-icon:dir(rtl) { padding-left: 12px; margin-left: 4px; }
 
 * { color: @my_fg; -gtk-icon-style: regular; -gtk-icon-shadow: none; text-shadow: none; box-shadow: none; }
 .background, window, dialog, messagedialog, .view, textview text, list, row, listbox { background-color: @my_base; color: @my_fg; }
