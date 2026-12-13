@@ -1,7 +1,7 @@
 /*
  * MyTheme - GTK 4 stylesheet
  * Light variant. Base colour: #f7f7f7.
- * Fluent-inspired shapes (4px controls, 8px overlays, translucent hover tints,
+ * Fluent-inspired states with square shapes (translucent hover tints,
  * accent indicators); base colours unchanged.
  * Widget node names follow GTK4 conventions (window, headerbar, row, ...).
  * The light variant is generated in gtk-light.css by remapping the colours.
@@ -68,7 +68,7 @@ dialog .content {
     color: @my_fg;
 }
 
-/* Rounded client-side window corners; maximised/tiled windows stay square */
+/* Square client-side window corners (radius 0 everywhere) */
 window.csd {
     border-radius: 0;
 }

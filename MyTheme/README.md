@@ -86,22 +86,81 @@ not local uncommitted changes.
 - Scrollbars are thin (6px) square thumbs with a transparent trough and no
   arrow buttons.
 - Paned handles are a single 1px line; the dotted grip is removed.
-- Toolbars get a 1px line below them. PCManFM puts its toolbar and address bar
-  in one row, which the fork tags with the `toolbar-row` style class, so the
-  theme draws a single line across the whole row. With a PCManFM build that
-  lacks the class, only the toolbar part gets the line. In dual-pane mode each
-  pane's address bar (`.pane-locbox`) gets the same background and line across
-  the full pane width.
+- Toolbars get a 1px line below them. The C PCManFM fork puts its toolbar and
+  address bar in one row, which it tags with the `toolbar-row` style class, so
+  the theme draws a single line across the whole row. With a PCManFM build
+  that lacks the class, only the toolbar part gets the line. In the fork's
+  dual-pane mode each pane's address bar (`.pane-locbox`) gets the same
+  background and line across the full pane width. (PCManFM Rs has neither
+  classes nor a per-pane locbox; see "PCManFM Rs" below.)
 - Row spacing: GTK3 rows use 6px/8px padding (sidebar rows 7px/8px); GTK4 rows
   use 8px/12px (sidebar rows 9px/12px). GTK2 tree views use `ythickness = 4`.
-- Status bars are a surface-coloured bar with a 1px top border. PCManFM (GTK3)
-  puts its free-space label in a `GtkFrame` inside the status bar; GTK3's
-  `GtkStatusbar` has no `.statusbar` class, so the theme uses the element
-  selector `statusbar frame > border` to remove that box.
+- Status bars are a surface-coloured bar with a 1px top border. The C PCManFM
+  fork (GTK3) puts its free-space label in a `GtkFrame` inside the status bar;
+  GTK3's `GtkStatusbar` has no `.statusbar` class, so the theme uses the
+  element selector `statusbar frame > border` to remove that box. PCManFM Rs
+  has no `GtkStatusbar` at all: its bar is a `GtkBox` named
+  `#pcmanfm-rs-statusbar`, themed by ID instead.
 - Brave/Chromium with GTK theming draws its tab strip through `GtkNotebook`, so
   adjacent tabs get a 1px `border-left` separator. The rule is scoped to
   `window.background.chromium notebook > header > tabs > tab`; native
   notebooks are unaffected. Restart the browser to apply.
+
+## PCManFM Rs
+
+[PCManFM Rs](https://codeberg.org/kafudz/pcmanfm-rs) is a GTK3-only PCManFM
+rewrite; the theme rules for it live in the GTK3 sheet only (there is nothing
+to theme in GTK4 — it never loads GTK4 CSS). Unlike the C fork it uses no
+style classes for its chrome: every widget that matters is *named*
+(`set_widget_name`), so the theme targets `#pcmanfm-rs-*` IDs:
+
+| Widget (name) | What it is | Theme treatment |
+| --- | --- | --- |
+| `#pcmanfm-rs-location` | Location `GtkEntry` in the header bar's custom title | `my_addressbar` background |
+| `#pcmanfm-rs-search` | Search `GtkSearchEntry` in the header-bar popover | `my_addressbar` background |
+| `#pcmanfm-rs-sidebar` | Places pane `GtkBox` > scrolled window > `GtkTreeView` | surface background on box and treeview |
+| `#pcmanfm-rs-statusbar` | Status `GtkBox` (not a `GtkStatusbar`) | surface background (its top border comes from the app) |
+| `#pcmanfm-rs-status` | Status text label | dim foreground (per-user installs only, see below) |
+| `#pcmanfm-rs-transfer` | Floating copy/paste progress card | square corners (per-user installs only) |
+| `#pcmanfm-rs-notebook`, `#pcmanfm-rs-notebook2` | Main and dual-pane tab notebooks | generic `notebook` rules (tabs, accent line) |
+
+There is no `GtkToolbar`/`.toolbar-row`, no `.pane-locbox` (both panes share
+the one header-bar location entry) and no `GtkStatusbar`/`GtkFrame` in it, so
+the fork rules above never match it; they are kept for the C fork.
+
+Two bugs this fixes in a packaged (`/usr/share/themes`) install:
+
+- The generic `.view { background: @my_base }` rule painted the sidebar
+  treeview the same colour as the main pane (`#121314` dark), so the places
+  sidebar was indistinguishable except for the paned divider. The ID rules
+  above give it the intended surface colour.
+- The status bar fell back to the window colour for the same reason (a
+  `GtkBox` is not the `statusbar` node, and has no `.statusbar` class).
+
+**Provider priority limits what a packaged theme can do.** PCManFM Rs loads
+its own built-in stylesheet at `APPLICATION` priority (600), above the theme
+provider (400). Properties it sets therefore win over `/usr/share/themes`
+no matter the specificity — notably the sidebar-selected background
+(`shade(@theme_bg_color, 0.5)`: a near-black band in dark, mid-grey in light),
+the transfer card's `border-radius: 10px`, menuitem `border-radius: 6px`, and
+a whole-sidebar hover wash (`alpha(@theme_fg_color, 0.06)` on the treeview).
+Its stylesheet only uses named colours (`@theme_bg_color`, …), which this
+theme aliases to the palette, so backgrounds still resolve correctly. The
+per-user stylesheet `switch-mode.sh` installs into `~/.config/gtk-3.0` is
+`USER` priority (800) and overrides all of those; use that install if the
+sidebar selection or square menu/card corners matter. Properties the app
+stylesheet leaves unset (location/search background, sidebar and status-bar
+backgrounds, column headers, icon-view selection) apply in both installs.
+
+The clean upstream fix would be for PCManFM Rs to use
+`@theme_selected_bg_color` instead of `shade(@theme_bg_color, 0.5)` for the
+sidebar selection; until then the packaged-mode band stays muddy.
+
+Verified against pcmanfm-rs 0.1.4 in a live X11 session (icon/detailed/list
+views, tabs, dual pane, search popover, sidebar/file selection) in both
+install modes; the GTK3 sheet also gained generic treeview column-header
+styling (`treeview.view header button`), which detailed-list views in other
+GTK3 file managers use too.
 
 ## Palette
 
@@ -148,5 +207,8 @@ scripts/check.py        # from the repository root
 Verifies CSS/rc syntax (well-formed declarations, known property names, no
 colour literals outside the palette), that every `@colour` is defined, that
 dark and light stay structurally identical, that the active copies match the
-dark variant, and that `switch-mode.sh` parses. It does not render anything; check visual changes
-in a real GTK session.
+dark variant, that `border-radius` stays square (radio buttons excepted),
+that the PCManFM Rs selectors are present in both GTK3 variants, that
+`index.theme` names its directory, and that `switch-mode.sh` and `PKGBUILD`
+parse. It does not render anything; check visual changes in a real GTK
+session.

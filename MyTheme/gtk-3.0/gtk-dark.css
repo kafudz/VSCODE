@@ -1,4 +1,4 @@
-/* MyTheme - GTK 3 dark. Fluent-inspired shapes (4px controls, 8px overlays, translucent hover tints, accent indicators); base colours unchanged. */
+/* MyTheme - GTK 3 dark. Fluent-inspired states with square shapes (translucent hover tints, accent indicators); base colours unchanged. */
 @define-color my_base #121314;
 @define-color my_surface #1f1f1f;
 @define-color my_surface_alt #232323;
@@ -121,7 +121,7 @@ switch slider { background: @my_fg_dim; border-radius: 0; min-width: 14px; min-h
 switch:checked { background: @my_accent; border-color: @my_accent; }
 switch:checked slider { background: @my_accent_fg; }
 
-/* Menus and popovers: 8px corners, 4px rounded items with a neutral hover tint */
+/* Menus and popovers: square, with a neutral hover tint */
 menu, .menu, popover, .popover, .context-menu { background: @my_surface; color: @my_fg; border: 1px solid @my_border; border-radius: 0; padding: 4px; }
 menuitem, .menuitem { background-color: transparent; color: @my_fg; border-radius: 0; padding: 6px 10px; }
 menuitem:hover, menuitem:selected { background-image: linear-gradient(@my_hover, @my_hover); color: @my_fg; }
@@ -171,3 +171,23 @@ paned separator { -gtk-icon-source: none; }
     -GtkTreeView-vertical-separator: 12;
     -GtkTreeView-horizontal-separator: 10;
 }
+
+/* Treeview column headers (detailed list views): surface strip, square */
+treeview.view header button { background-color: @my_surface; color: @my_fg; border: none; border-bottom: 1px solid @my_border; border-radius: 0; }
+treeview.view header button:hover { background-image: linear-gradient(@my_hover, @my_hover); }
+
+/* PCManFM Rs (the Rust/GTK3 file manager): its widgets carry names, not the
+   classes the C-PCManFM-fork rules above target, so it needs ID selectors.
+   It ships a built-in stylesheet at APPLICATION priority: properties it sets
+   (sidebar-selected background, transfer-card radius, menuitem radius) beat
+   a packaged theme but lose to the per-user copy switch-mode.sh installs.
+   Properties it leaves unset (every rule here except the two flagged) apply
+   either way. See README.md "PCManFM Rs". */
+#pcmanfm-rs-location, #pcmanfm-rs-search { background-color: @my_addressbar; }
+#pcmanfm-rs-sidebar { background-color: @my_surface; }
+#pcmanfm-rs-sidebar treeview.view { background-color: @my_surface; }
+#pcmanfm-rs-sidebar treeview.view:selected, #pcmanfm-rs-sidebar treeview.view:selected:focus { background-color: @my_selected; color: @my_fg; }
+#pcmanfm-rs-statusbar { background-color: @my_surface; }
+#pcmanfm-rs-status { color: @my_fg_dim; }
+#pcmanfm-rs-transfer { border-radius: 0; }
+iconview.view:selected { background-color: @my_selected; color: @my_fg; }

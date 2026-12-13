@@ -12,7 +12,11 @@ Checks
   * GTK2 rc: balanced braces, every style is applied and every class line
     refers to an existing style.
   * settings.ini templates parse and contain a [Settings] section.
-  * switch-mode.sh passes `bash -n`.
+  * square-corner policy: border-radius is 0 everywhere except radio buttons.
+  * the PCManFM Rs widget-name selectors are present in both GTK3 variants
+    (pcmanfm-rs styles by widget name, not by class -- see README.md).
+  * index.theme parses and names the directory it sits in.
+  * switch-mode.sh and PKGBUILD (when present) pass `bash -n`.
 Exit status is non-zero if any check fails.
 """
 import configparser
@@ -135,8 +139,38 @@ for ini in sorted((root / "user-config").glob("gtk-*/settings.ini")):
     if not cp.has_section("Settings"):
         err(f"{ini.relative_to(root)}: missing [Settings] section")
 
+for d in ("gtk-3.0", "gtk-4.0"):
+    for v in ("dark", "light"):
+        name = f"{d}/gtk-{v}.css"
+        css = strip_comments((root / d / f"gtk-{v}.css").read_text(), name)
+        for value in re.findall(r"border-radius:\s*([^;]+);", css):
+            if value.strip() not in ("0", "50%", "9999px"):
+                err(f"{name}: border-radius {value.strip()!r} breaks the square-corner "
+                    "policy (only radio buttons may be round)")
+
+for v in ("dark", "light"):
+    name = f"gtk-3.0/gtk-{v}.css"
+    css = strip_comments((root / "gtk-3.0" / f"gtk-{v}.css").read_text(), name)
+    for widget_id in ("location", "search", "sidebar", "statusbar", "status", "transfer"):
+        if f"#pcmanfm-rs-{widget_id}" not in css:
+            err(f"{name}: missing #pcmanfm-rs-{widget_id} rule (PCManFM Rs compatibility)")
+
+index_theme = configparser.ConfigParser(interpolation=None)
+try:
+    index_theme.read_string((root / "index.theme").read_text())
+    gtk_theme = index_theme.get("X-GNOME-Metatheme", "GtkTheme")
+    if gtk_theme != root.resolve().name:
+        err(f"index.theme: GtkTheme={gtk_theme!r} does not match directory "
+            f"{root.resolve().name!r}")
+except (configparser.Error, KeyError) as exc:
+    err(f"index.theme: {exc}")
+
 if subprocess.run(["bash", "-n", str(root / "switch-mode.sh")]).returncode:
     err("switch-mode.sh: bash -n failed")
+
+pkgbuild = root.parent / "PKGBUILD"
+if pkgbuild.is_file() and subprocess.run(["bash", "-n", str(pkgbuild)]).returncode:
+    err("PKGBUILD: bash -n failed")
 
 print("FAILED" if errors else "all checks passed")
 sys.exit(1 if errors else 0)
