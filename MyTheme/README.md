@@ -68,17 +68,18 @@ not local uncommitted changes.
 
 ## Design notes
 
-- GTK3 look (what RustFM uses): neutral grey palette, flat bars, rounded
+- GTK3 and GTK4 share one look: neutral grey palette, flat bars, rounded
   corners (8px buttons, tabs and selections; 10px entries, menus and cards;
   pill scrollbars, scales and switches), tab strips as rounded chips, no accent
   underline on focus. The accent colour is kept only for progress, switches,
-  checks and links. GTK2 and GTK4 still use the earlier square Fluent-style
-  look and its palette.
+  checks and links. GTK2 gets the same palette and flatness, but corners stay
+  square (GTK2 needs a theme engine for rounding). GTK4 menu items are
+  `button.model` nodes, so they are styled explicitly; there is no
+  `GtkNotebook` in GTK4.
 - Hover and pressed states are translucent tints (`my_hover`, `my_pressed`)
   layered over the control's own fill, so they work on any background and in
   both variants. Flat and header-bar buttons are transparent until hovered.
-- In GTK4 text entries show a 2px accent underline when focused and
-  the selected tab gets a 2px accent line on top (Chromium's tab strip is excluded), and the selected sidebar item
+- Chromium's tab strip is excluded), and the selected sidebar item
   gets a small accent indicator. GTK4 styles custom `.tab` strips the same way.
   Spinners use the accent colour in both toolkits.
 - Scrollbars are thin (6px) square thumbs with a transparent trough and no

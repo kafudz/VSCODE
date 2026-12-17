@@ -1,29 +1,29 @@
 /*
  * MyTheme - GTK 4 stylesheet
- * Dark variant. Base colour: #121314.
- * Fluent-inspired states with square shapes (translucent hover tints,
- * accent indicators); base colours unchanged.
+ * Dark variant. Base colour: #242424.
+ * Neutral grey palette, rounded chips and selections, flat bars
+ * (same look as the GTK3 sheet).
  * Widget node names follow GTK4 conventions (window, headerbar, row, ...).
  * The light variant is generated in gtk-light.css by remapping the colours.
  */
 
-@define-color my_base #121314;
-@define-color my_surface #1f1f1f;
-@define-color my_surface_hi #232323;
-@define-color my_border #282828;
-@define-color my_fg #ededed;
-@define-color my_fg_dim #a0a0a0;
+@define-color my_base #242424;
+@define-color my_surface #2f2f2f;
+@define-color my_surface_hi #383838;
+@define-color my_border #3c3c3c;
+@define-color my_fg #e8e8e8;
+@define-color my_fg_dim #9b9b9b;
 @define-color my_accent #fab283;
 @define-color my_accent_fg #121314;
-@define-color my_selected rgba(250, 178, 131, 0.20);
+@define-color my_selected rgba(255, 255, 255, 0.10);
 @define-color my_success #12c905;
 @define-color my_warning #fcd53a;
 @define-color my_error #fc533a;
-@define-color my_addressbar #0c0d0e;
+@define-color my_addressbar #2a2a2a;
 @define-color my_hover rgba(255, 255, 255, 0.06);
 @define-color my_pressed rgba(255, 255, 255, 0.10);
-@define-color my_scroll #3a3a3a;
-@define-color my_scroll_hover #5c5c5c;
+@define-color my_scroll #4a4a4a;
+@define-color my_scroll_hover #666666;
 
 /* Standard GTK named colours, aliased to the palette so that applications whose
    own stylesheets use @theme_bg_color, @theme_fg_color, ... resolve to this theme.
@@ -55,7 +55,7 @@
     font-family: "Roboto", "Inter", "Noto Sans", sans-serif;
     font-size: 10pt;
     color: @my_fg;
-    caret-color: @my_accent;
+    caret-color: @my_fg;
     -gtk-icon-style: regular;
     text-shadow: none;
 }
@@ -68,9 +68,9 @@ dialog .content {
     color: @my_fg;
 }
 
-/* Square client-side window corners (radius 0 everywhere) */
+/* Rounded client-side window corners */
 window.csd {
-    border-radius: 0;
+    border-radius: 10px;
 }
 
 window.csd.maximized,
@@ -115,6 +115,7 @@ headerbar button,
 .titlebar button {
     background-color: transparent;
     border-color: transparent;
+    border-radius: 8px;
 }
 
 /* Toolbars: 1px line separating them from the content below */
@@ -158,7 +159,7 @@ button,
     background-color: @my_surface_hi;
     color: @my_fg;
     border: 1px solid @my_border;
-    border-radius: 0;
+    border-radius: 8px;
     padding: 5px 12px;
     min-height: 20px;
 }
@@ -177,7 +178,7 @@ button:checked,
 .button:checked {
     background-color: @my_selected;
     color: @my_fg;
-    border-color: @my_accent;
+    border-color: @my_border;
 }
 
 button:disabled,
@@ -190,7 +191,7 @@ button:disabled,
 
 button:focus-visible,
 .button:focus-visible {
-    outline: 2px solid @my_accent;
+    outline: 2px solid @my_fg_dim;
     outline-offset: 1px;
 }
 
@@ -216,7 +217,7 @@ button.flat,
 
 button.circular,
 .button.circular {
-    border-radius: 0;
+    border-radius: 9999px;
     padding: 4px;
 }
 
@@ -225,12 +226,12 @@ entry,
 .entry,
 spinbutton,
 .spinbutton {
-    background-color: @my_base;
+    background-color: @my_addressbar;
     color: @my_fg;
     border: 1px solid @my_border;
-    border-radius: 0;
-    padding: 5px 8px;
-    caret-color: @my_accent;
+    border-radius: 10px;
+    padding: 5px 10px;
+    caret-color: @my_fg;
 }
 
 entry:hover,
@@ -242,8 +243,8 @@ spinbutton:hover {
 entry:focus-within,
 .entry:focus-within,
 spinbutton:focus-within {
-    border-color: @my_border;
-    box-shadow: inset 0 -2px 0 0 @my_accent;
+    border-color: @my_fg_dim;
+    box-shadow: none;
 }
 
 entry:disabled,
@@ -260,24 +261,20 @@ selection,
 
 /* Custom tab strips (GTK4 has no GtkNotebook; Chromium tabs are styled in GTK3) */
 .tab {
-    background-color: transparent;
+    background-color: @my_hover;
     color: @my_fg_dim;
-    border: 1px solid transparent;
-    border-radius: 0;
-    padding: 5px 12px;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 10px;
+    margin: 0 2px;
 }
-
 .tab:hover {
     color: @my_fg;
     background-image: linear-gradient(@my_hover, @my_hover);
 }
-
 .tab:checked {
-    background-color: @my_surface_hi;
+    background-color: @my_selected;
     color: @my_fg;
-    border-color: @my_border;
-    border-bottom-color: @my_surface_hi;
-    box-shadow: inset 0 2px 0 0 @my_accent;
 }
 
 /* Views and rows */
@@ -323,7 +320,7 @@ sidebar {
 row:hover,
 .list row:hover,
 .view:hover {
-    background-color: @my_surface_hi;
+    background-color: @my_hover;
 }
 
 row:selected,
@@ -331,22 +328,15 @@ row:selected,
 .view:selected {
     background-color: @my_selected;
     color: @my_fg;
+    border-radius: 8px;
 }
 
 .sidebar row,
 .navigation-sidebar row {
-    border-radius: 0;
+    border-radius: 8px;
     margin: 1px 6px;
 }
 
-/* Fluent selection pill: small accent indicator on the selected sidebar item */
-.sidebar row:selected,
-.navigation-sidebar row:selected {
-    background-image: linear-gradient(@my_accent, @my_accent);
-    background-size: 3px 14px;
-    background-repeat: no-repeat;
-    background-position: 3px 50%;
-}
 
 /* Progress bars */
 progressbar,
@@ -354,7 +344,7 @@ progressbar,
 progressbar > trough {
     background-color: @my_surface_hi;
     border: 1px solid @my_border;
-    border-radius: 0;
+    border-radius: 9999px;
     min-height: 8px;
 }
 
@@ -362,7 +352,7 @@ progressbar > progress,
 progressbar > trough > progress,
 .progressbar > progress {
     background-color: @my_accent;
-    border-radius: 0;
+    border-radius: 9999px;
 }
 
 /* Scales and sliders */
@@ -370,21 +360,21 @@ scale > trough,
 .trough {
     background-color: @my_surface_hi;
     border: 1px solid @my_border;
-    border-radius: 0;
+    border-radius: 9999px;
     min-height: 6px;
 }
 
 scale > trough > fill,
 scale > trough > highlight {
     background-color: @my_accent;
-    border-radius: 0;
+    border-radius: 9999px;
 }
 
 scale > trough > slider,
 slider {
     background-color: @my_fg;
     border: 2px solid @my_accent;
-    border-radius: 0;
+    border-radius: 9999px;
     min-width: 14px;
     min-height: 14px;
 }
@@ -403,7 +393,7 @@ button.model radio {
     margin-right: 8px;
     background-color: @my_base;
     border: 1px solid @my_fg_dim;
-    border-radius: 0;
+    border-radius: 4px;
     min-width: 16px;
     min-height: 16px;
 }
@@ -437,7 +427,7 @@ switch,
 .switch {
     background-color: @my_surface_hi;
     border: 1px solid @my_fg_dim;
-    border-radius: 0;
+    border-radius: 9999px;
     min-width: 40px;
     min-height: 20px;
     padding: 2px;
@@ -445,7 +435,7 @@ switch,
 
 switch > slider {
     background-color: @my_fg_dim;
-    border-radius: 0;
+    border-radius: 9999px;
     min-width: 14px;
     min-height: 14px;
 }
@@ -469,7 +459,7 @@ popover,
     background-color: @my_surface;
     color: @my_fg;
     border: 1px solid @my_border;
-    border-radius: 0;
+    border-radius: 10px;
     padding: 4px;
 }
 
@@ -479,7 +469,7 @@ menuitem,
 button.model {
     background-color: transparent;
     color: @my_fg;
-    border-radius: 0;
+    border-radius: 6px;
     padding: 6px 10px;
 }
 
@@ -498,7 +488,7 @@ tooltip,
     background-color: @my_surface_hi;
     color: @my_fg;
     border: 1px solid @my_border;
-    border-radius: 0;
+    border-radius: 8px;
     padding: 6px 8px;
 }
 
@@ -536,7 +526,7 @@ scrollbar slider,
 .scrollbar slider {
     background-color: @my_scroll;
     border: none;
-    border-radius: 0;
+    border-radius: 9999px;
     min-width: 6px;
     min-height: 24px;
     margin: 1px;
@@ -551,7 +541,7 @@ scrollbar slider:hover,
 frame,
 .frame {
     border: 1px solid @my_border;
-    border-radius: 0;
+    border-radius: 8px;
 }
 
 /* Status bar: bordered surface bar */
