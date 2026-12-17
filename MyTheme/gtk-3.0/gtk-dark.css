@@ -176,18 +176,19 @@ paned separator { -gtk-icon-source: none; }
 treeview.view header button { background-color: @my_surface; color: @my_fg; border: none; border-bottom: 1px solid @my_border; border-radius: 0; }
 treeview.view header button:hover { background-image: linear-gradient(@my_hover, @my_hover); }
 
-/* PCManFM Rs (the Rust/GTK3 file manager): its widgets carry names, not the
-   classes the C-PCManFM-fork rules above target, so it needs ID selectors.
-   It ships a built-in stylesheet at APPLICATION priority: properties it sets
-   (sidebar-selected background, transfer-card radius, menuitem radius) beat
-   a packaged theme but lose to the per-user copy switch-mode.sh installs.
-   Properties it leaves unset (every rule here except the two flagged) apply
-   either way. See README.md "PCManFM Rs". */
-#pcmanfm-rs-location, #pcmanfm-rs-search { background-color: @my_addressbar; }
-#pcmanfm-rs-sidebar { background-color: @my_surface; }
-#pcmanfm-rs-sidebar treeview.view { background-color: @my_surface; }
-#pcmanfm-rs-sidebar treeview.view:selected, #pcmanfm-rs-sidebar treeview.view:selected:focus { background-color: @my_selected; color: @my_fg; }
-#pcmanfm-rs-statusbar { background-color: @my_surface; }
-#pcmanfm-rs-status { color: @my_fg_dim; }
-#pcmanfm-rs-transfer { border-radius: 0; }
+/* RustFM (Rust/GTK3 file manager, https://github.com/kafudz/RustFM): its widgets
+   carry names, so it needs ID selectors. It ships a built-in stylesheet at
+   APPLICATION priority (rounded pill entries, rounded tabs/selections, grey
+   selection). A packaged theme (THEME priority) cannot override what that sets;
+   the per-user copy switch-mode.sh installs (USER priority) does. See README.md "RustFM". */
+#rustfm-location, #rustfm-search { background-color: @my_addressbar; border: 1px solid @my_border; border-radius: 0; }
+#rustfm-location:focus, #rustfm-search:focus { border-color: @my_border; box-shadow: inset 0 -2px 0 0 @my_accent; }
+#rustfm-sidebar, #rustfm-sidebar treeview.view { background-color: @my_surface; }
+#rustfm-sidebar treeview.view:selected, #rustfm-sidebar treeview.view:selected:focus { background-color: @my_selected; color: @my_fg; border-radius: 0; }
+#rustfm-notebook treeview.view:selected, #rustfm-notebook treeview.view:selected:focus, #rustfm-notebook2 treeview.view:selected, #rustfm-notebook2 treeview.view:selected:focus { background-color: @my_selected; color: @my_fg; border-radius: 0; }
+#rustfm-notebook iconview:selected, #rustfm-notebook iconview.cell:selected, #rustfm-notebook2 iconview:selected, #rustfm-notebook2 iconview.cell:selected { background-color: @my_selected; color: @my_fg; border-radius: 0; }
+#rustfm-statusbar { background-color: @my_surface; border-top: 1px solid @my_border; }
+#rustfm-status, #rustfm-disk-status { color: @my_fg_dim; }
+#rustfm-disk-slider trough, #rustfm-disk-slider block { border-radius: 0; }
+#rustfm-transfer { background-color: @my_surface; border: 1px solid @my_border; border-radius: 0; }
 iconview.view:selected { background-color: @my_selected; color: @my_fg; }
