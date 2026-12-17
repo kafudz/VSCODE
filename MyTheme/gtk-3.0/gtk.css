@@ -1,21 +1,21 @@
-/* MyTheme - GTK 3 dark. Fluent-inspired states with square shapes (translucent hover tints, accent indicators); base colours unchanged. */
-@define-color my_base #121314;
-@define-color my_surface #1f1f1f;
-@define-color my_surface_alt #232323;
-@define-color my_border #282828;
-@define-color my_fg #ededed;
-@define-color my_fg_dim #a0a0a0;
+/* MyTheme - GTK 3 dark. Neutral grey palette, rounded chips and selections, flat bars. */
+@define-color my_base #242424;
+@define-color my_surface #2f2f2f;
+@define-color my_surface_alt #383838;
+@define-color my_border #3c3c3c;
+@define-color my_fg #e8e8e8;
+@define-color my_fg_dim #9b9b9b;
 @define-color my_accent #fab283;
 @define-color my_accent_fg #121314;
-@define-color my_selected rgba(250, 178, 131, 0.20);
+@define-color my_selected rgba(255, 255, 255, 0.10);
 @define-color my_success #12c905;
 @define-color my_warning #fcd53a;
 @define-color my_error #fc533a;
-@define-color my_addressbar #0c0d0e;
+@define-color my_addressbar #2a2a2a;
 @define-color my_hover rgba(255, 255, 255, 0.06);
 @define-color my_pressed rgba(255, 255, 255, 0.10);
-@define-color my_scroll #3a3a3a;
-@define-color my_scroll_hover #5c5c5c;
+@define-color my_scroll #4a4a4a;
+@define-color my_scroll_hover #666666;
 
 /* Standard GTK named colours, aliased to the palette so that applications whose
    own stylesheets use @theme_bg_color, @theme_fg_color, ... resolve to this theme.
@@ -43,117 +43,94 @@
 @define-color error_color @my_error;
 @define-color success_color @my_success;
 
-/* Text entries: Fluent text box - subtle outline, accent underline when focused */
-entry, spinbutton, .entry, searchentry { background: @my_base; color: @my_fg; border: 1px solid @my_border; border-radius: 0; padding: 5px 8px; caret-color: @my_accent; }
+/* Text entries: rounded, neutral outline, no accent underline */
+entry, spinbutton, .entry, searchentry { background: @my_addressbar; color: @my_fg; border: 1px solid @my_border; border-radius: 10px; padding: 5px 10px; caret-color: @my_fg; }
 entry:hover, spinbutton:hover, searchentry:hover { border-color: @my_fg_dim; }
-entry:focus, spinbutton:focus, searchentry:focus { border-color: @my_border; box-shadow: inset 0 -2px 0 0 @my_accent; }
+entry:focus, spinbutton:focus, searchentry:focus { border-color: @my_fg_dim; box-shadow: none; }
 entry:disabled { background: @my_surface; color: @my_fg_dim; }
 
-/* Tabs */
-notebook > header { background: @my_surface; border-bottom: 1px solid @my_border; padding: 4px 6px 0 6px; }
-notebook > header > tabs > tab { background: transparent; color: @my_fg_dim; border: 1px solid transparent; border-radius: 0; padding: 5px 12px; }
+/* Tabs: rounded chips */
+notebook > header { background: @my_base; border: none; padding: 6px 8px 2px 8px; }
+notebook > header > tabs > tab { background-color: @my_hover; color: @my_fg_dim; border: none; border-radius: 8px; padding: 5px 10px; margin: 0 2px; }
 notebook > header > tabs > tab:hover { color: @my_fg; background-image: linear-gradient(@my_hover, @my_hover); }
-notebook > header > tabs > tab:checked { color: @my_fg; background: @my_base; border-color: @my_border; border-bottom-color: @my_base; }
-notebook > header.top > tabs > tab:checked { box-shadow: inset 0 2px 0 0 @my_accent; }
+notebook > header > tabs > tab:checked { color: @my_fg; background-color: @my_selected; }
 window.background.chromium notebook > header > tabs > tab + tab { border-left: 1px solid @my_border; }
 window.background.chromium notebook > header > tabs > tab:checked { box-shadow: none; border-radius: 0; }
 
 /* Lists and sidebars */
 row, listbox row { padding: 6px 8px; min-height: 24px; }
-row:hover, .view:hover, treeview.view:hover { background-color: @my_surface_alt; }
-selection, :selected, .view:selected, treeview.view:selected, row:selected, row:selected label { background-color: @my_selected; color: @my_fg; }
+row:hover, .view:hover, treeview.view:hover { background-color: @my_hover; }
+selection, :selected, .view:selected, treeview.view:selected, row:selected, row:selected label { background-color: @my_selected; color: @my_fg; border-radius: 8px; }
 .sidebar, sidebar, placessidebar, .navigation-sidebar { background: @my_surface; color: @my_fg; border-right: 1px solid @my_border; }
-.sidebar row, .navigation-sidebar row, placessidebar row { padding: 7px 8px; min-height: 26px; border-radius: 0; margin: 1px 6px; }
-/* Fluent selection pill: small accent indicator on the selected sidebar item */
-.sidebar row:selected, .navigation-sidebar row:selected, placessidebar row:selected { background-image: linear-gradient(@my_accent, @my_accent); background-size: 3px 14px; background-repeat: no-repeat; background-position: 3px 50%; }
-/* Room between each sidebar icon and its label (file chooser places list) */
+.sidebar row, .navigation-sidebar row, placessidebar row { padding: 7px 8px; min-height: 26px; border-radius: 8px; margin: 1px 6px; }
 placessidebar row image.sidebar-icon:dir(ltr) { padding-right: 12px; margin-right: 4px; }
 placessidebar row image.sidebar-icon:dir(rtl) { padding-left: 12px; margin-left: 4px; }
 
 * { color: @my_fg; -gtk-icon-style: regular; -gtk-icon-shadow: none; text-shadow: none; box-shadow: none; }
 .background, window, dialog, messagedialog, .view, textview text, list, row, listbox { background-color: @my_base; color: @my_fg; }
 
-/* Rounded client-side window corners (server-side decorated and maximised windows stay square) */
-decoration { border-radius: 0; }
+decoration { border-radius: 10px; }
 .ssd decoration, .tiled decoration, .maximized decoration, .fullscreen decoration { border-radius: 0; }
 
 headerbar, .titlebar { background: @my_surface; color: @my_fg; border-bottom: 1px solid @my_border; padding: 4px 6px; }
 headerbar:backdrop, .titlebar:backdrop { background: @my_base; color: @my_fg_dim; }
 headerbar .title { font-weight: 600; }
 headerbar .subtitle { color: @my_fg_dim; font-size: 0.9em; }
-headerbar button, .titlebar button { background-color: transparent; border-color: transparent; }
+headerbar button, .titlebar button { background-color: transparent; border-color: transparent; border-radius: 8px; }
 
 /* Toolbars: 1px line separating them from the content below */
 toolbar:not(.inline-toolbar) { background: @my_surface; border-bottom: 1px solid @my_border; padding: 2px 4px; }
-/* PCManFM: toolbar + address bar share one row; draw a single line across the whole row */
+/* PCManFM fork: toolbar + address bar share one row */
 .toolbar-row { background: @my_surface; border-bottom: 1px solid @my_border; padding: 2px 0; }
 .toolbar-row toolbar:not(.inline-toolbar) { border-bottom: none; }
-/* Per-pane address bar (dual-pane mode): same bar background and line as the toolbar row, across the full pane width.
-   Scoped to .pane-box > so the bar docked into .toolbar-row (single-pane mode) does not get a second line. */
 .pane-box > .pane-locbox { background: @my_surface; border-bottom: 1px solid @my_border; padding: 2px 0; }
-/* Address bar (location entry): its own background so it stands apart from the bar around it */
 .toolbar-row entry, .pane-locbox entry { background: @my_addressbar; }
 
-/* Buttons: neutral fill, hover/pressed are translucent tints layered over it (background-image), flat buttons stay transparent until hovered */
-button { background-color: @my_surface_alt; color: @my_fg; border: 1px solid @my_border; border-radius: 0; padding: 4px 12px; min-height: 22px; }
+/* Buttons: neutral fill, hover/pressed are translucent tints, flat buttons stay transparent until hovered */
+button { background-color: @my_surface_alt; color: @my_fg; border: 1px solid @my_border; border-radius: 8px; padding: 4px 12px; min-height: 22px; }
 button:hover { background-image: linear-gradient(@my_hover, @my_hover); }
 button:active { background-image: linear-gradient(@my_pressed, @my_pressed); }
-button:checked { background-color: @my_selected; border-color: @my_accent; }
+button:checked { background-color: @my_selected; border-color: @my_border; }
 button:disabled { background-color: @my_surface; background-image: none; color: @my_fg_dim; border-color: @my_border; }
 button.flat { background-color: transparent; border-color: transparent; }
 button.suggested-action { background-color: @my_accent; color: @my_accent_fg; border-color: @my_accent; }
 button.destructive-action { background-color: @my_error; color: @my_accent_fg; border-color: @my_error; }
-button.circular { border-radius: 0; }
+button.circular { border-radius: 9999px; }
 
-progressbar trough, levelbar trough, scale trough { background: @my_surface_alt; border: 1px solid @my_border; border-radius: 0; min-height: 6px; }
-progressbar progress, levelbar block.filled, scale highlight, scale fill { background: @my_accent; border: none; border-radius: 0; }
-scale slider { background: @my_fg; border: 2px solid @my_accent; border-radius: 0; min-width: 14px; min-height: 14px; }
+progressbar trough, levelbar trough, scale trough { background: @my_surface_alt; border: none; border-radius: 9999px; min-height: 6px; }
+progressbar progress, levelbar block.filled, scale highlight, scale fill { background: @my_accent; border: none; border-radius: 9999px; }
+scale slider { background: @my_fg; border: 2px solid @my_accent; border-radius: 9999px; min-width: 14px; min-height: 14px; }
 scale slider:hover { background: @my_accent; }
 checkbutton check, radiobutton radio { margin-right: 8px; }
-/* Menu checkmarks (View, File, Bookmarks, ...) */
 menuitem check, menuitem radio, checkmenuitem check, radiomenuitem radio { margin-right: 10px; }
-check, radio { background: @my_base; border: 1px solid @my_fg_dim; min-width: 16px; min-height: 16px; border-radius: 0; }
+check, radio { background: @my_base; border: 1px solid @my_fg_dim; min-width: 16px; min-height: 16px; border-radius: 4px; }
 check:hover, radio:hover { border-color: @my_accent; }
 radio { border-radius: 9999px; }
 check:checked, radio:checked { background: @my_accent; border-color: @my_accent; color: @my_accent_fg; }
-switch { background: @my_surface_alt; border: 1px solid @my_fg_dim; border-radius: 0; min-width: 40px; min-height: 18px; }
-switch slider { background: @my_fg_dim; border-radius: 0; min-width: 14px; min-height: 14px; }
+switch { background: @my_surface_alt; border: 1px solid @my_fg_dim; border-radius: 9999px; min-width: 40px; min-height: 18px; }
+switch slider { background: @my_fg_dim; border-radius: 9999px; min-width: 14px; min-height: 14px; }
 switch:checked { background: @my_accent; border-color: @my_accent; }
 switch:checked slider { background: @my_accent_fg; }
 
-/* Menus and popovers: square, with a neutral hover tint */
-menu, .menu, popover, .popover, .context-menu { background: @my_surface; color: @my_fg; border: 1px solid @my_border; border-radius: 0; padding: 4px; }
-menuitem, .menuitem { background-color: transparent; color: @my_fg; border-radius: 0; padding: 6px 10px; }
+/* Menus and popovers: rounded, neutral hover tint */
+menu, .menu, popover, .popover, .context-menu { background: @my_surface; color: @my_fg; border: 1px solid @my_border; border-radius: 10px; padding: 4px; }
+menuitem, .menuitem { background-color: transparent; color: @my_fg; border-radius: 6px; padding: 6px 10px; }
 menuitem:hover, menuitem:selected { background-image: linear-gradient(@my_hover, @my_hover); color: @my_fg; }
-tooltip, .tooltip { background: @my_surface_alt; color: @my_fg; border: 1px solid @my_border; border-radius: 0; padding: 4px 8px; }
+tooltip, .tooltip { background: @my_surface_alt; color: @my_fg; border: 1px solid @my_border; border-radius: 8px; padding: 4px 8px; }
 
 /* Scrollbars: thin pill sliders, no arrow buttons */
 scrollbar { -GtkScrollbar-has-backward-stepper: false; -GtkScrollbar-has-forward-stepper: false; -GtkScrollbar-has-secondary-backward-stepper: false; -GtkScrollbar-has-secondary-forward-stepper: false; }
 scrollbar, scrollbar trough { background: transparent; border: none; }
-scrollbar slider { background: @my_scroll; border: none; border-radius: 0; min-width: 6px; min-height: 24px; margin: 1px; }
+scrollbar slider { background: @my_scroll; border: none; border-radius: 9999px; min-width: 6px; min-height: 24px; margin: 1px; }
 scrollbar slider:hover { background: @my_scroll_hover; }
 scrollbar button, scrollbar arrow { min-width: 0; min-height: 0; padding: 0; margin: 0; border: none; -gtk-icon-source: none; background: none; }
 
-frame > border, .frame { border: 1px solid @my_border; border-radius: 0; background: transparent; }
+frame > border, .frame { border: 1px solid @my_border; border-radius: 8px; background: transparent; }
 separator { background: @my_border; min-width: 1px; min-height: 1px; }
 paned > separator { background-color: @my_border; background-image: none; box-shadow: none; border: none; min-width: 1px; min-height: 1px; }
+paned > separator.wide, paned > separator.vertical, paned > separator.horizontal, paned.horizontal > separator, paned.vertical > separator, paned > separator:hover { background-color: @my_border; background-image: none; border: none; box-shadow: none; min-width: 1px; min-height: 1px; }
 
-/* Paned handles: kill inherited dotted texture / grip lines */
-paned > separator.wide,
-paned > separator.vertical,
-paned > separator.horizontal,
-paned.horizontal > separator,
-paned.vertical > separator,
-paned > separator:hover {
-    background-color: @my_border;
-    background-image: none;
-    border: none;
-    box-shadow: none;
-    min-width: 1px;
-    min-height: 1px;
-}
-
-/* Status bar: bordered surface bar */
+/* Status bar */
 statusbar, .statusbar { background: @my_surface; color: @my_fg_dim; border: none; border-top: 1px solid @my_border; padding: 3px 6px; min-height: 0; }
 statusbar frame, statusbar frame > border, statusbar > frame, statusbar > frame > border, .statusbar frame, .statusbar frame > border { background: transparent; border: none; padding: 0; }
 spinner { color: @my_accent; }
@@ -163,32 +140,31 @@ spinner { color: @my_accent; }
 .warning { color: @my_warning; }
 .error { color: @my_error; }
 
-/* Remove the paned separator's dotted grip icon; keep a single 1px divider */
 paned separator { -gtk-icon-source: none; }
 
-/* Side-pane: roomy vertical spacing between treeview rows */
 .side-pane treeview.view {
     -GtkTreeView-vertical-separator: 12;
     -GtkTreeView-horizontal-separator: 10;
 }
 
-/* Treeview column headers (detailed list views): surface strip, square */
-treeview.view header button { background-color: @my_surface; color: @my_fg; border: none; border-bottom: 1px solid @my_border; border-radius: 0; }
+/* Treeview column headers (detailed lists): flat, dim, hairline below */
+treeview.view header button { background-color: transparent; background-image: none; color: @my_fg_dim; border: none; border-bottom: 1px solid @my_border; border-radius: 0; font-weight: 600; }
 treeview.view header button:hover { background-image: linear-gradient(@my_hover, @my_hover); }
 
-/* RustFM (Rust/GTK3 file manager, https://github.com/kafudz/RustFM): its widgets
-   carry names, so it needs ID selectors. It ships a built-in stylesheet at
-   APPLICATION priority (rounded pill entries, rounded tabs/selections, grey
-   selection). A packaged theme (THEME priority) cannot override what that sets;
-   the per-user copy switch-mode.sh installs (USER priority) does. See README.md "RustFM". */
-#rustfm-location, #rustfm-search { background-color: @my_addressbar; border: 1px solid @my_border; border-radius: 0; }
-#rustfm-location:focus, #rustfm-search:focus { border-color: @my_border; box-shadow: inset 0 -2px 0 0 @my_accent; }
+/* RustFM (https://github.com/kafudz/RustFM): widgets are named, so ID selectors.
+   Its built-in stylesheet is APPLICATION priority; only the per-user copy
+   switch-mode.sh installs (USER priority) can override it. See README.md "RustFM". */
+#rustfm-location, #rustfm-search { background-color: @my_addressbar; border: 1px solid @my_border; border-radius: 10px; }
+#rustfm-location:focus, #rustfm-search:focus { border-color: @my_fg_dim; background-color: @my_addressbar; }
 #rustfm-sidebar, #rustfm-sidebar treeview.view { background-color: @my_surface; }
-#rustfm-sidebar treeview.view:selected, #rustfm-sidebar treeview.view:selected:focus { background-color: @my_selected; color: @my_fg; border-radius: 0; }
-#rustfm-notebook treeview.view:selected, #rustfm-notebook treeview.view:selected:focus, #rustfm-notebook2 treeview.view:selected, #rustfm-notebook2 treeview.view:selected:focus { background-color: @my_selected; color: @my_fg; border-radius: 0; }
-#rustfm-notebook iconview:selected, #rustfm-notebook iconview.cell:selected, #rustfm-notebook2 iconview:selected, #rustfm-notebook2 iconview.cell:selected { background-color: @my_selected; color: @my_fg; border-radius: 0; }
+#rustfm-sidebar treeview.view:selected, #rustfm-sidebar treeview.view:selected:focus { background-color: @my_selected; color: @my_fg; border-radius: 8px; }
+#rustfm-notebook treeview.view:selected, #rustfm-notebook treeview.view:selected:focus, #rustfm-notebook2 treeview.view:selected, #rustfm-notebook2 treeview.view:selected:focus { background-color: @my_selected; color: @my_fg; border-radius: 8px; }
+#rustfm-notebook iconview:selected, #rustfm-notebook iconview.cell:selected, #rustfm-notebook2 iconview:selected, #rustfm-notebook2 iconview.cell:selected { background-color: @my_selected; color: @my_fg; border-radius: 10px; }
+#rustfm-notebook > header > tabs > tab, #rustfm-notebook2 > header > tabs > tab { background-color: @my_hover; color: @my_fg_dim; border-radius: 8px; }
+#rustfm-notebook > header > tabs > tab:checked, #rustfm-notebook2 > header > tabs > tab:checked { background-color: @my_selected; color: @my_fg; }
+#rustfm-notebook treeview.view header button, #rustfm-notebook2 treeview.view header button { color: @my_fg_dim; border-bottom: 1px solid @my_border; }
 #rustfm-statusbar { background-color: @my_surface; border-top: 1px solid @my_border; }
 #rustfm-status, #rustfm-disk-status { color: @my_fg_dim; }
-#rustfm-disk-slider trough, #rustfm-disk-slider block { border-radius: 0; }
-#rustfm-transfer { background-color: @my_surface; border: 1px solid @my_border; border-radius: 0; }
-iconview.view:selected { background-color: @my_selected; color: @my_fg; }
+#rustfm-disk-slider trough, #rustfm-disk-slider block { border-radius: 9999px; }
+#rustfm-transfer { background-color: @my_surface; border: 1px solid @my_border; border-radius: 10px; }
+iconview.view:selected { background-color: @my_selected; color: @my_fg; border-radius: 10px; }

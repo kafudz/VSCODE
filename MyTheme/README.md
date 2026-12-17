@@ -68,19 +68,17 @@ not local uncommitted changes.
 
 ## Design notes
 
-- Fluent-inspired states with square shapes: every corner is square (windows,
-  buttons, entries, tabs, menus, tooltips, switches, sliders, scrollbar thumbs,
-  progress bars) except radio buttons, which stay circular so they remain
-  distinguishable from check boxes. Every rule sets `border-radius: 0`
-  explicitly, so no toolkit default can round a corner again. GTK2 is flat on
-  the same palette. GTK4 menu items are `button.model` nodes, so they are
-  styled explicitly; there is no `GtkNotebook` in GTK4.
+- GTK3 look (what RustFM uses): neutral grey palette, flat bars, rounded
+  corners (8px buttons, tabs and selections; 10px entries, menus and cards;
+  pill scrollbars, scales and switches), tab strips as rounded chips, no accent
+  underline on focus. The accent colour is kept only for progress, switches,
+  checks and links. GTK2 and GTK4 still use the earlier square Fluent-style
+  look and its palette.
 - Hover and pressed states are translucent tints (`my_hover`, `my_pressed`)
   layered over the control's own fill, so they work on any background and in
   both variants. Flat and header-bar buttons are transparent until hovered.
-- Text entries keep a subtle outline and show a 2px accent underline when
-  focused (the Fluent text box). In GTK3 the selected tab gets a 2px accent
-  line on top (Chromium's tab strip is excluded), and the selected sidebar item
+- In GTK4 text entries show a 2px accent underline when focused and
+  the selected tab gets a 2px accent line on top (Chromium's tab strip is excluded), and the selected sidebar item
   gets a small accent indicator. GTK4 styles custom `.tab` strips the same way.
   Spinners use the accent colour in both toolkits.
 - Scrollbars are thin (6px) square thumbs with a transparent trough and no
@@ -176,7 +174,7 @@ scripts/check.py        # from the repository root
 Verifies CSS/rc syntax (well-formed declarations, known property names, no
 colour literals outside the palette), that every `@colour` is defined, that
 dark and light stay structurally identical, that the active copies match the
-dark variant, that `border-radius` stays square (radio buttons excepted),
+dark variant, that `border-radius` values are well formed,
 that the RustFM selectors are present in both GTK3 variants, that
 `index.theme` names its directory, and that `switch-mode.sh` and `PKGBUILD`
 parse. It does not render anything; check visual changes in a real GTK
