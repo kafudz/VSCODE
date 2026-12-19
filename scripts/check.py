@@ -13,7 +13,7 @@ Checks
     refers to an existing style.
   * settings.ini templates parse and contain a [Settings] section.
   * border-radius values are 0, 50% or px lengths (no typos).
-  * the RustFM widget-name selectors are present in both GTK3 variants
+  * the RustFM and Folnix widget-name selectors are present in both GTK3 variants
     (RustFM styles by widget name, not by class -- see README.md).
   * index.theme parses and names the directory it sits in.
   * switch-mode.sh and PKGBUILD (when present) pass `bash -n`.
@@ -150,10 +150,11 @@ for d in ("gtk-3.0", "gtk-4.0"):
 for v in ("dark", "light"):
     name = f"gtk-3.0/gtk-{v}.css"
     css = strip_comments((root / "gtk-3.0" / f"gtk-{v}.css").read_text(), name)
-    for widget_id in ("location", "search", "sidebar", "statusbar", "status", "disk-status",
-                      "disk-slider", "transfer"):
-        if f"#rustfm-{widget_id}" not in css:
-            err(f"{name}: missing #rustfm-{widget_id} rule (RustFM compatibility)")
+    for app in ("rustfm", "folnix"):
+        for widget_id in ("location", "search", "sidebar", "statusbar", "status", "disk-status",
+                          "disk-slider", "transfer"):
+            if f"#{app}-{widget_id}" not in css:
+                err(f"{name}: missing #{app}-{widget_id} rule ({app} compatibility)")
 
 index_theme = configparser.ConfigParser(interpolation=None)
 try:

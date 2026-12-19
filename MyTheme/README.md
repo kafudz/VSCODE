@@ -105,7 +105,9 @@ not local uncommitted changes.
   `window.background.chromium notebook > header > tabs > tab`; native
   notebooks are unaffected. Restart the browser to apply.
 
-## RustFM
+## RustFM and Folnix
+
+[Folnix](https://github.com/kafudz/Folnix) is the successor of RustFM with the same widgets named `#folnix-*`; every rule below exists for both prefixes (Folnix additionally gets a pill-shaped search field). RustFM is described below; read `#rustfm-` as `#folnix-` for Folnix.
 
 [RustFM](https://github.com/kafudz/RustFM) is a GTK3-only file manager written
 in Rust, so its rules live in the GTK3 sheet only. Every widget that matters is

@@ -167,4 +167,20 @@ treeview.view header button:hover { background-image: linear-gradient(@my_hover,
 #rustfm-status, #rustfm-disk-status { color: @my_fg_dim; }
 #rustfm-disk-slider trough, #rustfm-disk-slider block { border-radius: 9999px; }
 #rustfm-transfer { background-color: @my_surface; border: 1px solid @my_border; border-radius: 10px; }
+/* Folnix (https://github.com/kafudz/Folnix, the successor of RustFM): same layout, widgets named #folnix-*. Same priority caveat as above. */
+#folnix-location, #folnix-search { background-color: @my_addressbar; border: 1px solid @my_border; border-radius: 10px; }
+#folnix-location:focus, #folnix-search:focus { border-color: @my_fg_dim; background-color: @my_addressbar; }
+#folnix-sidebar, #folnix-sidebar treeview.view { background-color: @my_surface; }
+#folnix-sidebar treeview.view:selected, #folnix-sidebar treeview.view:selected:focus { background-color: @my_selected; color: @my_fg; border-radius: 8px; }
+#folnix-notebook treeview.view:selected, #folnix-notebook treeview.view:selected:focus, #folnix-notebook2 treeview.view:selected, #folnix-notebook2 treeview.view:selected:focus { background-color: @my_selected; color: @my_fg; border-radius: 8px; }
+#folnix-notebook iconview:selected, #folnix-notebook iconview.cell:selected, #folnix-notebook2 iconview:selected, #folnix-notebook2 iconview.cell:selected { background-color: @my_selected; color: @my_fg; border-radius: 10px; }
+#folnix-notebook > header > tabs > tab, #folnix-notebook2 > header > tabs > tab { background-color: @my_hover; color: @my_fg_dim; border-radius: 8px; }
+#folnix-notebook > header > tabs > tab:checked, #folnix-notebook2 > header > tabs > tab:checked { background-color: @my_selected; color: @my_fg; }
+#folnix-notebook treeview.view header button, #folnix-notebook2 treeview.view header button { color: @my_fg_dim; border-bottom: 1px solid @my_border; }
+#folnix-statusbar { background-color: @my_surface; border-top: 1px solid @my_border; }
+#folnix-status, #folnix-disk-status { color: @my_fg_dim; }
+#folnix-disk-slider trough, #folnix-disk-slider block { border-radius: 9999px; }
+#folnix-transfer { background-color: @my_surface; border: 1px solid @my_border; border-radius: 10px; }
+#folnix-search { border-radius: 9999px; }
+#rustfm-sidebar scrolledwindow, #rustfm-sidebar viewport, #rustfm-sidebar treeview.view, #folnix-sidebar scrolledwindow, #folnix-sidebar viewport, #folnix-sidebar stack, #folnix-sidebar .frame, #folnix-sidebar treeview.view { border: none; background-color: @my_surface; }
 iconview.view:selected { background-color: @my_selected; color: @my_fg; border-radius: 10px; }
