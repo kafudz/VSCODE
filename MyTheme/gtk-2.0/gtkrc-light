@@ -5,42 +5,42 @@
 
 style "mytheme-default" {
   bg[NORMAL]      = "#ffffff"
-  bg[PRELIGHT]    = "#ececeb"
-  bg[ACTIVE]      = "#e4e4e4"
-  bg[SELECTED]    = "#ededed"
-  bg[INSENSITIVE] = "#f6f6f5"
+  bg[PRELIGHT]    = "#eaedf0"
+  bg[ACTIVE]      = "#e0e4e8"
+  bg[SELECTED]    = "#e6eaf0"
+  bg[INSENSITIVE] = "#f4f6f8"
 
-  fg[NORMAL]      = "#2b2b2b"
-  fg[PRELIGHT]    = "#2b2b2b"
-  fg[ACTIVE]      = "#2b2b2b"
-  fg[SELECTED]    = "#2b2b2b"
-  fg[INSENSITIVE] = "#6f6f6f"
+  fg[NORMAL]      = "#1a1d21"
+  fg[PRELIGHT]    = "#1a1d21"
+  fg[ACTIVE]      = "#1a1d21"
+  fg[SELECTED]    = "#1a1d21"
+  fg[INSENSITIVE] = "#666d75"
 
   base[NORMAL]      = "#ffffff"
-  base[PRELIGHT]    = "#f6f6f5"
-  base[ACTIVE]      = "#e4e4e4"
-  base[SELECTED]    = "#ededed"
-  base[INSENSITIVE] = "#f6f6f5"
+  base[PRELIGHT]    = "#f4f6f8"
+  base[ACTIVE]      = "#e0e4e8"
+  base[SELECTED]    = "#e6eaf0"
+  base[INSENSITIVE] = "#f4f6f8"
 
-  text[NORMAL]      = "#2b2b2b"
-  text[PRELIGHT]    = "#2b2b2b"
-  text[ACTIVE]      = "#2b2b2b"
-  text[SELECTED]    = "#2b2b2b"
-  text[INSENSITIVE] = "#6f6f6f"
+  text[NORMAL]      = "#1a1d21"
+  text[PRELIGHT]    = "#1a1d21"
+  text[ACTIVE]      = "#1a1d21"
+  text[SELECTED]    = "#1a1d21"
+  text[INSENSITIVE] = "#666d75"
 
   xthickness = 1
   ythickness = 1
 
   GtkWidget::cursor-color           = "#c9a227"
-  GtkWidget::secondary-cursor-color = "#6f6f6f"
+  GtkWidget::secondary-cursor-color = "#666d75"
   GtkWidget::link-color             = "#c9a227"
   GtkWidget::visited-link-color     = "#c9a227"
 }
 
 style "mytheme-button" = "mytheme-default" {
-  bg[NORMAL]   = "#ececeb"
-  bg[PRELIGHT] = "#e2e2e1"
-  bg[ACTIVE]   = "#d8d8d7"
+  bg[NORMAL]   = "#eaedf0"
+  bg[PRELIGHT] = "#e2e6ea"
+  bg[ACTIVE]   = "#d6dbe0"
 
   GtkButton::inner-border = { 8, 8, 3, 3 }
 }
@@ -53,16 +53,16 @@ style "mytheme-entry" = "mytheme-default" {
 }
 
 style "mytheme-menu" = "mytheme-default" {
-  bg[NORMAL]   = "#f6f6f5"
-  bg[PRELIGHT] = "#e8e8e8"
-  bg[SELECTED] = "#e8e8e8"
+  bg[NORMAL]   = "#f4f6f8"
+  bg[PRELIGHT] = "#e4e8ec"
+  bg[SELECTED] = "#e4e8ec"
 
   xthickness = 2
   ythickness = 2
 }
 
 style "mytheme-bar" = "mytheme-default" {
-  bg[NORMAL] = "#f6f6f5"
+  bg[NORMAL] = "#f4f6f8"
 
   GtkMenuBar::shadow-type = GTK_SHADOW_NONE
   GtkToolbar::shadow-type = GTK_SHADOW_NONE
@@ -73,15 +73,15 @@ style "mytheme-tree" = "mytheme-default" {
 }
 
 style "mytheme-statusbar" = "mytheme-default" {
-  bg[NORMAL] = "#f6f6f5"
+  bg[NORMAL] = "#f4f6f8"
   xthickness = 1
   ythickness = 1
   GtkStatusbar::shadow-type = GTK_SHADOW_NONE
 }
 
 style "mytheme-scrollbar" = "mytheme-default" {
-  bg[NORMAL]   = "#c4c4c4"
-  bg[PRELIGHT] = "#9a9a9a"
+  bg[NORMAL]   = "#c5cad1"
+  bg[PRELIGHT] = "#9aa1aa"
   bg[ACTIVE]   = "#ffffff"
 
   GtkScrollbar::has-backward-stepper           = 0
@@ -101,7 +101,7 @@ style "mytheme-progress" = "mytheme-default" {
 }
 
 style "mytheme-tooltip" = "mytheme-default" {
-  bg[NORMAL] = "#ececeb"
+  bg[NORMAL] = "#eaedf0"
 }
 
 class "GtkWidget" style "mytheme-default"

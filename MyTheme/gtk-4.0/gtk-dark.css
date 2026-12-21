@@ -7,23 +7,23 @@
  * The light variant is generated in gtk-light.css by remapping the colours.
  */
 
-@define-color my_base #242424;
-@define-color my_surface #2f2f2f;
-@define-color my_surface_hi #383838;
-@define-color my_border #3c3c3c;
-@define-color my_fg #e8e8e8;
-@define-color my_fg_dim #9b9b9b;
+@define-color my_base #121314;
+@define-color my_surface #1a1c1e;
+@define-color my_surface_hi #232629;
+@define-color my_border #2c3035;
+@define-color my_fg #e4e7eb;
+@define-color my_fg_dim #8a9199;
 @define-color my_accent #fab283;
 @define-color my_accent_fg #121314;
-@define-color my_selected rgba(255, 255, 255, 0.10);
+@define-color my_selected rgba(150, 175, 215, 0.14);
 @define-color my_success #12c905;
 @define-color my_warning #fcd53a;
 @define-color my_error #fc533a;
-@define-color my_addressbar #2a2a2a;
-@define-color my_hover rgba(255, 255, 255, 0.06);
-@define-color my_pressed rgba(255, 255, 255, 0.10);
-@define-color my_scroll #4a4a4a;
-@define-color my_scroll_hover #666666;
+@define-color my_addressbar #1b1d20;
+@define-color my_hover rgba(150, 175, 215, 0.07);
+@define-color my_pressed rgba(150, 175, 215, 0.12);
+@define-color my_scroll #30353b;
+@define-color my_scroll_hover #474e57;
 
 /* Standard GTK named colours, aliased to the palette so that applications whose
    own stylesheets use @theme_bg_color, @theme_fg_color, ... resolve to this theme.

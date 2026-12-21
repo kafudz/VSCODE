@@ -4,65 +4,65 @@
 # (corners stay square).
 
 style "mytheme-default" {
-  bg[NORMAL]      = "#242424"
-  bg[PRELIGHT]    = "#383838"
-  bg[ACTIVE]      = "#3c3c3c"
-  bg[SELECTED]    = "#3a3a3a"
-  bg[INSENSITIVE] = "#2f2f2f"
+  bg[NORMAL]      = "#121314"
+  bg[PRELIGHT]    = "#232629"
+  bg[ACTIVE]      = "#2c3035"
+  bg[SELECTED]    = "#2a3040"
+  bg[INSENSITIVE] = "#1a1c1e"
 
-  fg[NORMAL]      = "#e8e8e8"
-  fg[PRELIGHT]    = "#e8e8e8"
-  fg[ACTIVE]      = "#e8e8e8"
-  fg[SELECTED]    = "#e8e8e8"
-  fg[INSENSITIVE] = "#9b9b9b"
+  fg[NORMAL]      = "#e4e7eb"
+  fg[PRELIGHT]    = "#e4e7eb"
+  fg[ACTIVE]      = "#e4e7eb"
+  fg[SELECTED]    = "#e4e7eb"
+  fg[INSENSITIVE] = "#8a9199"
 
-  base[NORMAL]      = "#242424"
-  base[PRELIGHT]    = "#2f2f2f"
-  base[ACTIVE]      = "#3c3c3c"
-  base[SELECTED]    = "#3a3a3a"
-  base[INSENSITIVE] = "#2f2f2f"
+  base[NORMAL]      = "#121314"
+  base[PRELIGHT]    = "#1a1c1e"
+  base[ACTIVE]      = "#2c3035"
+  base[SELECTED]    = "#2a3040"
+  base[INSENSITIVE] = "#1a1c1e"
 
-  text[NORMAL]      = "#e8e8e8"
-  text[PRELIGHT]    = "#e8e8e8"
-  text[ACTIVE]      = "#e8e8e8"
-  text[SELECTED]    = "#e8e8e8"
-  text[INSENSITIVE] = "#9b9b9b"
+  text[NORMAL]      = "#e4e7eb"
+  text[PRELIGHT]    = "#e4e7eb"
+  text[ACTIVE]      = "#e4e7eb"
+  text[SELECTED]    = "#e4e7eb"
+  text[INSENSITIVE] = "#8a9199"
 
   xthickness = 1
   ythickness = 1
 
   GtkWidget::cursor-color           = "#fab283"
-  GtkWidget::secondary-cursor-color = "#9b9b9b"
+  GtkWidget::secondary-cursor-color = "#8a9199"
   GtkWidget::link-color             = "#fab283"
   GtkWidget::visited-link-color     = "#fab283"
 }
 
 style "mytheme-button" = "mytheme-default" {
-  bg[NORMAL]   = "#383838"
-  bg[PRELIGHT] = "#404040"
-  bg[ACTIVE]   = "#484848"
+  bg[NORMAL]   = "#232629"
+  bg[PRELIGHT] = "#272b30"
+  bg[ACTIVE]   = "#2f343a"
 
   GtkButton::inner-border = { 8, 8, 3, 3 }
 }
 
 style "mytheme-entry" = "mytheme-default" {
-  bg[NORMAL]   = "#242424"
-  base[NORMAL] = "#242424"
+  bg[NORMAL]   = "#121314"
+  base[NORMAL] = "#121314"
 
   GtkEntry::inner-border = { 8, 8, 5, 5 }
 }
 
 style "mytheme-menu" = "mytheme-default" {
-  bg[NORMAL]   = "#2f2f2f"
-  bg[PRELIGHT] = "#3a3a3a"
-  bg[SELECTED] = "#3a3a3a"
+  bg[NORMAL]   = "#1a1c1e"
+  bg[PRELIGHT] = "#2a3040"
+  bg[SELECTED] = "#2a3040"
 
   xthickness = 2
   ythickness = 2
 }
 
 style "mytheme-bar" = "mytheme-default" {
-  bg[NORMAL] = "#2f2f2f"
+  bg[NORMAL] = "#1a1c1e"
 
   GtkMenuBar::shadow-type = GTK_SHADOW_NONE
   GtkToolbar::shadow-type = GTK_SHADOW_NONE
@@ -73,16 +73,16 @@ style "mytheme-tree" = "mytheme-default" {
 }
 
 style "mytheme-statusbar" = "mytheme-default" {
-  bg[NORMAL] = "#2f2f2f"
+  bg[NORMAL] = "#1a1c1e"
   xthickness = 1
   ythickness = 1
   GtkStatusbar::shadow-type = GTK_SHADOW_NONE
 }
 
 style "mytheme-scrollbar" = "mytheme-default" {
-  bg[NORMAL]   = "#4a4a4a"
-  bg[PRELIGHT] = "#666666"
-  bg[ACTIVE]   = "#242424"
+  bg[NORMAL]   = "#30353b"
+  bg[PRELIGHT] = "#474e57"
+  bg[ACTIVE]   = "#121314"
 
   GtkScrollbar::has-backward-stepper           = 0
   GtkScrollbar::has-forward-stepper            = 0
@@ -97,11 +97,11 @@ style "mytheme-scrollbar" = "mytheme-default" {
 
 style "mytheme-progress" = "mytheme-default" {
   bg[SELECTED] = "#fab283"
-  fg[SELECTED] = "#242424"
+  fg[SELECTED] = "#121314"
 }
 
 style "mytheme-tooltip" = "mytheme-default" {
-  bg[NORMAL] = "#383838"
+  bg[NORMAL] = "#232629"
 }
 
 class "GtkWidget" style "mytheme-default"

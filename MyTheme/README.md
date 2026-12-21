@@ -140,24 +140,27 @@ over the colour they sit on):
 
 | Role | Dark | Light |
 | --- | --- | --- |
-| `my_base` (window) | `#121314` | `#f7f7f7` |
-| `my_surface` | `#1f1f1f` | `#f8f8f8` |
-| `my_surface_hi` (GTK3: `my_surface_alt`) | `#232323` | `#f3f3f3` |
-| `my_border` | `#282828` | `#dbdbdb` |
-| `my_addressbar` (location entry background) | `#0c0d0e` | `#ffffff` |
-| `my_hover` / `my_pressed` (translucent tints) | `rgba(255,255,255,0.06)` / `0.10` | `rgba(0,0,0,0.05)` / `0.09` |
-| `my_scroll` / `my_scroll_hover` (scrollbar thumb) | `#3a3a3a` / `#5c5c5c` | `#b8bcc2` / `#8c9096` |
-| `my_fg` | `#ededed` | `#171311` |
-| `my_fg_dim` | `#a0a0a0` | `#6f6f6f` |
+| `my_base` (window, file list) | `#121314` | `#ffffff` |
+| `my_surface` (header, sidebar, status bar) | `#1a1c1e` | `#f4f6f8` |
+| `my_surface_hi` (GTK3: `my_surface_alt`) | `#232629` | `#eaedf0` |
+| `my_border` | `#2c3035` | `#e0e4e8` |
+| `my_addressbar` (location and search entries) | `#1b1d20` | `#f1f3f5` |
+| `my_hover` / `my_pressed` (translucent tints) | `rgba(150,175,215,0.07)` / `0.12` | `rgba(40,60,90,0.05)` / `0.10` |
+| `my_scroll` / `my_scroll_hover` (scrollbar thumb) | `#30353b` / `#474e57` | `#c5cad1` / `#9aa1aa` |
+| `my_fg` | `#e4e7eb` | `#1a1d21` |
+| `my_fg_dim` | `#8a9199` | `#666d75` |
 | `my_accent` | `#fab283` | `#c9a227` |
-| `my_selected` | `rgba(250,178,131,0.20)` | `rgba(201,162,39,0.22)` |
+| `my_selected` (rows, tabs, sidebar) | `rgba(150,175,215,0.14)` | `rgba(40,60,90,0.09)` |
 | `my_success` / `my_warning` / `my_error` | `#12c905` / `#fcd53a` / `#fc533a` | `#0a8f00` / `#9a7400` / `#c0261a` |
 
-GTK2 notes: the selection colour is `my_selected` pre-blended over the base
-(`#40332a` dark, `#ede4c9` light); button/menu hover and pressed colours are the
-`my_hover`/`my_pressed` tints pre-blended over their fill. Before this change
-GTK2 dark used an older VS Code Dark+-style palette (`#101113`, `#d4d4d4`,
-`#007acc`).
+The dark palette is built around `#121314`: every other dark colour is the same
+cool blue-grey hue (about 210 degrees) lifted in small lightness steps, with a
+blue-tinted translucent overlay for hover and selection. The warm peach accent
+sits opposite it on the colour wheel, so it stands out on the cool greys.
+
+GTK2 notes: GTK2 rc files cannot use alpha, so the selection colour and the
+button/menu hover and pressed colours are the translucent tints pre-blended over
+the colour they sit on.
 
 ## Named colours
 
