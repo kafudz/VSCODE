@@ -12,7 +12,8 @@ Checks
   * GTK2 rc: balanced braces, every style is applied and every class line
     refers to an existing style.
   * settings.ini templates parse and contain a [Settings] section.
-  * border-radius values are 0, 50% or px lengths (no typos).
+  * border-radius values are 0, 2px, 50% or 9999px (squares, 2px corners,
+    circles and pills).
   * the RustFM and Folnix widget-name selectors are present in both GTK3 variants
     (RustFM styles by widget name, not by class -- see README.md).
   * index.theme parses and names the directory it sits in.
@@ -144,8 +145,8 @@ for d in ("gtk-3.0", "gtk-4.0"):
         name = f"{d}/gtk-{v}.css"
         css = strip_comments((root / d / f"gtk-{v}.css").read_text(), name)
         for value in re.findall(r"border-radius:\s*([^;]+);", css):
-            if not re.fullmatch(r"0|50%|\d+px", value.strip()):
-                err(f"{name}: border-radius {value.strip()!r} is not 0, 50% or a px value")
+            if value.strip() not in {"0", "2px", "50%", "9999px"}:
+                err(f"{name}: border-radius {value.strip()!r} is not 0, 2px, 50% or 9999px")
 
 for v in ("dark", "light"):
     name = f"gtk-3.0/gtk-{v}.css"

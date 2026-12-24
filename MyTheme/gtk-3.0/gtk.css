@@ -44,14 +44,14 @@
 @define-color success_color @my_success;
 
 /* Text entries: rounded, neutral outline, no accent underline */
-entry, spinbutton, .entry, searchentry { background: @my_addressbar; color: @my_fg; border: 1px solid @my_border; border-radius: 10px; padding: 5px 10px; caret-color: @my_fg; }
+entry, spinbutton, .entry, searchentry { background: @my_addressbar; color: @my_fg; border: 1px solid @my_border; border-radius: 2px; padding: 5px 10px; caret-color: @my_fg; }
 entry:hover, spinbutton:hover, searchentry:hover { border-color: @my_fg_dim; }
 entry:focus, spinbutton:focus, searchentry:focus { border-color: @my_fg_dim; box-shadow: none; }
 entry:disabled { background: @my_surface; color: @my_fg_dim; }
 
 /* Tabs: rounded chips */
 notebook > header { background: @my_base; border: none; padding: 6px 8px 2px 8px; }
-notebook > header > tabs > tab { background-color: @my_hover; color: @my_fg_dim; border: none; border-radius: 8px; padding: 5px 10px; margin: 0 2px; }
+notebook > header > tabs > tab { background-color: @my_hover; color: @my_fg_dim; border: none; border-radius: 2px; padding: 5px 10px; margin: 0 2px; }
 notebook > header > tabs > tab:hover { color: @my_fg; background-image: linear-gradient(@my_hover, @my_hover); }
 notebook > header > tabs > tab:checked { color: @my_fg; background-color: @my_selected; }
 window.background.chromium notebook > header > tabs > tab + tab { border-left: 1px solid @my_border; }
@@ -59,24 +59,31 @@ window.background.chromium notebook > header > tabs > tab:checked { box-shadow: 
 
 /* Lists and sidebars */
 row, listbox row { padding: 6px 8px; min-height: 24px; }
+.sidebar row, .navigation-sidebar row, placessidebar row,
+.sidebar list, .navigation-sidebar list, placessidebar list { background-color: transparent; }
 row:hover, .view:hover, treeview.view:hover { background-color: @my_hover; }
-selection, :selected, .view:selected, treeview.view:selected, row:selected, row:selected label { background-color: @my_selected; color: @my_fg; border-radius: 8px; }
+selection, :selected, .view:selected, treeview.view:selected, row:selected { background-color: @my_selected; color: @my_fg; border-radius: 2px; }
+/* Labels inherit the row highlight; painting it again would put a tight card around the text. */
+row:selected label { background-color: transparent; color: @my_fg; border-radius: 0; }
+/* Tree views paint every cell itself; rounding cells breaks a selected row
+   into per-column pills (the GTK3 file chooser exposes this), so keep cells square. */
+treeview.view.cell:selected, treeview.view.cell:selected:focus, treeview.view.cell:selected label { border-radius: 0; }
 .sidebar, sidebar, placessidebar, .navigation-sidebar { background: @my_surface; color: @my_fg; border-right: 1px solid @my_border; }
-.sidebar row, .navigation-sidebar row, placessidebar row { padding: 7px 8px; min-height: 26px; border-radius: 8px; margin: 1px 6px; }
+.sidebar row, .navigation-sidebar row, placessidebar row { padding: 7px 8px; min-height: 26px; border-radius: 2px; margin: 1px 6px; }
 placessidebar row image.sidebar-icon:dir(ltr) { padding-right: 12px; margin-right: 4px; }
 placessidebar row image.sidebar-icon:dir(rtl) { padding-left: 12px; margin-left: 4px; }
 
 * { color: @my_fg; -gtk-icon-style: regular; -gtk-icon-shadow: none; text-shadow: none; box-shadow: none; }
 .background, window, dialog, messagedialog, .view, textview text, list, row, listbox { background-color: @my_base; color: @my_fg; }
 
-decoration { border-radius: 10px; }
+decoration { border-radius: 2px; }
 .ssd decoration, .tiled decoration, .maximized decoration, .fullscreen decoration { border-radius: 0; }
 
 headerbar, .titlebar { background: @my_surface; color: @my_fg; border-bottom: 1px solid @my_border; padding: 4px 6px; }
 headerbar:backdrop, .titlebar:backdrop { background: @my_base; color: @my_fg_dim; }
 headerbar .title { font-weight: 600; }
 headerbar .subtitle { color: @my_fg_dim; font-size: 0.9em; }
-headerbar button, .titlebar button { background-color: transparent; border-color: transparent; border-radius: 8px; }
+headerbar button, .titlebar button { background-color: transparent; border-color: transparent; border-radius: 2px; }
 
 /* Toolbars: 1px line separating them from the content below */
 toolbar:not(.inline-toolbar) { background: @my_surface; border-bottom: 1px solid @my_border; padding: 2px 4px; }
@@ -87,7 +94,7 @@ toolbar:not(.inline-toolbar) { background: @my_surface; border-bottom: 1px solid
 .toolbar-row entry, .pane-locbox entry { background: @my_addressbar; }
 
 /* Buttons: neutral fill, hover/pressed are translucent tints, flat buttons stay transparent until hovered */
-button { background-color: @my_surface_alt; color: @my_fg; border: 1px solid @my_border; border-radius: 8px; padding: 4px 12px; min-height: 22px; }
+button { background-color: @my_surface_alt; color: @my_fg; border: 1px solid @my_border; border-radius: 2px; padding: 4px 12px; min-height: 22px; }
 button:hover { background-image: linear-gradient(@my_hover, @my_hover); }
 button:active { background-image: linear-gradient(@my_pressed, @my_pressed); }
 button:checked { background-color: @my_selected; border-color: @my_border; }
@@ -103,7 +110,7 @@ scale slider { background: @my_fg; border: 2px solid @my_accent; border-radius: 
 scale slider:hover { background: @my_accent; }
 checkbutton check, radiobutton radio { margin-right: 8px; }
 menuitem check, menuitem radio, checkmenuitem check, radiomenuitem radio { margin-right: 10px; }
-check, radio { background: @my_base; border: 1px solid @my_fg_dim; min-width: 16px; min-height: 16px; border-radius: 4px; }
+check, radio { background: @my_base; border: 1px solid @my_fg_dim; min-width: 16px; min-height: 16px; border-radius: 2px; }
 check:hover, radio:hover { border-color: @my_accent; }
 radio { border-radius: 9999px; }
 check:checked, radio:checked { background: @my_accent; border-color: @my_accent; color: @my_accent_fg; }
@@ -113,10 +120,10 @@ switch:checked { background: @my_accent; border-color: @my_accent; }
 switch:checked slider { background: @my_accent_fg; }
 
 /* Menus and popovers: rounded, neutral hover tint */
-menu, .menu, popover, .popover, .context-menu { background: @my_surface; color: @my_fg; border: 1px solid @my_border; border-radius: 10px; padding: 4px; }
-menuitem, .menuitem { background-color: transparent; color: @my_fg; border-radius: 6px; padding: 6px 10px; }
+menu, .menu, popover, .popover, .context-menu { background: @my_surface; color: @my_fg; border: 1px solid @my_border; border-radius: 2px; padding: 4px; }
+menuitem, .menuitem { background-color: transparent; color: @my_fg; border-radius: 2px; padding: 6px 10px; }
 menuitem:hover, menuitem:selected { background-image: linear-gradient(@my_hover, @my_hover); color: @my_fg; }
-tooltip, .tooltip { background: @my_surface_alt; color: @my_fg; border: 1px solid @my_border; border-radius: 8px; padding: 4px 8px; }
+tooltip, .tooltip { background: @my_surface_alt; color: @my_fg; border: 1px solid @my_border; border-radius: 2px; padding: 4px 8px; }
 
 /* Scrollbars: thin pill sliders, no arrow buttons */
 scrollbar { -GtkScrollbar-has-backward-stepper: false; -GtkScrollbar-has-forward-stepper: false; -GtkScrollbar-has-secondary-backward-stepper: false; -GtkScrollbar-has-secondary-forward-stepper: false; }
@@ -125,7 +132,14 @@ scrollbar slider { background: @my_scroll; border: none; border-radius: 9999px; 
 scrollbar slider:hover { background: @my_scroll_hover; }
 scrollbar button, scrollbar arrow { min-width: 0; min-height: 0; padding: 0; margin: 0; border: none; -gtk-icon-source: none; background: none; }
 
-frame > border, .frame { border: 1px solid @my_border; border-radius: 8px; background: transparent; }
+frame > border, .frame { border: 1px solid @my_border; border-radius: 2px; background: transparent; }
+/* File picker (browser open/save dialogs): the top path bar is a flat surface
+   bar, and the places sidebar keeps its surface colour and single right-hand
+   divider instead of the card outline it also inherits from its .frame class. */
+filechooser #pathbarbox { background: @my_surface; border-bottom: 1px solid @my_border; }
+filechooser #pathbarbox button box.horizontal > image { margin-right: 6px; }
+.sidebar.frame, placessidebar.frame { background: @my_surface; color: @my_fg; border: none; border-right: 1px solid @my_border; border-radius: 0; }
+placessidebar .frame { background: transparent; border: none; border-radius: 0; }
 separator { background: @my_border; min-width: 1px; min-height: 1px; }
 paned > separator { background-color: @my_border; background-image: none; box-shadow: none; border: none; min-width: 1px; min-height: 1px; }
 paned > separator.wide, paned > separator.vertical, paned > separator.horizontal, paned.horizontal > separator, paned.vertical > separator, paned > separator:hover { background-color: @my_border; background-image: none; border: none; box-shadow: none; min-width: 1px; min-height: 1px; }
@@ -154,33 +168,33 @@ treeview.view header button:hover { background-image: linear-gradient(@my_hover,
 /* RustFM (https://github.com/kafudz/RustFM): widgets are named, so ID selectors.
    Its built-in stylesheet is APPLICATION priority; only the per-user copy
    switch-mode.sh installs (USER priority) can override it. See README.md "RustFM". */
-#rustfm-location, #rustfm-search { background-color: @my_addressbar; border: 1px solid @my_border; border-radius: 10px; }
+#rustfm-location, #rustfm-search { background-color: @my_addressbar; border: 1px solid @my_border; border-radius: 2px; }
 #rustfm-location:focus, #rustfm-search:focus { border-color: @my_fg_dim; background-color: @my_addressbar; }
 #rustfm-sidebar, #rustfm-sidebar treeview.view { background-color: @my_surface; }
-#rustfm-sidebar treeview.view:selected, #rustfm-sidebar treeview.view:selected:focus { background-color: @my_selected; color: @my_fg; border-radius: 8px; }
-#rustfm-notebook treeview.view:selected, #rustfm-notebook treeview.view:selected:focus, #rustfm-notebook2 treeview.view:selected, #rustfm-notebook2 treeview.view:selected:focus { background-color: @my_selected; color: @my_fg; border-radius: 8px; }
-#rustfm-notebook iconview:selected, #rustfm-notebook iconview.cell:selected, #rustfm-notebook2 iconview:selected, #rustfm-notebook2 iconview.cell:selected { background-color: @my_selected; color: @my_fg; border-radius: 10px; }
-#rustfm-notebook > header > tabs > tab, #rustfm-notebook2 > header > tabs > tab { background-color: @my_hover; color: @my_fg_dim; border-radius: 8px; }
+#rustfm-sidebar treeview.view:selected, #rustfm-sidebar treeview.view:selected:focus { background-color: @my_selected; color: @my_fg; border-radius: 2px; }
+#rustfm-notebook treeview.view:selected, #rustfm-notebook treeview.view:selected:focus, #rustfm-notebook2 treeview.view:selected, #rustfm-notebook2 treeview.view:selected:focus { background-color: @my_selected; color: @my_fg; border-radius: 2px; }
+#rustfm-notebook iconview:selected, #rustfm-notebook iconview.cell:selected, #rustfm-notebook2 iconview:selected, #rustfm-notebook2 iconview.cell:selected { background-color: @my_selected; color: @my_fg; border-radius: 2px; }
+#rustfm-notebook > header > tabs > tab, #rustfm-notebook2 > header > tabs > tab { background-color: @my_hover; color: @my_fg_dim; border-radius: 2px; }
 #rustfm-notebook > header > tabs > tab:checked, #rustfm-notebook2 > header > tabs > tab:checked { background-color: @my_selected; color: @my_fg; }
 #rustfm-notebook treeview.view header button, #rustfm-notebook2 treeview.view header button { color: @my_fg_dim; border-bottom: 1px solid @my_border; }
 #rustfm-statusbar { background-color: @my_surface; border-top: 1px solid @my_border; }
 #rustfm-status, #rustfm-disk-status { color: @my_fg_dim; }
 #rustfm-disk-slider trough, #rustfm-disk-slider block { border-radius: 9999px; }
-#rustfm-transfer { background-color: @my_surface; border: 1px solid @my_border; border-radius: 10px; }
+#rustfm-transfer { background-color: @my_surface; border: 1px solid @my_border; border-radius: 2px; }
 /* Folnix (https://github.com/kafudz/Folnix, the successor of RustFM): same layout, widgets named #folnix-*. Same priority caveat as above. */
-#folnix-location, #folnix-search { background-color: @my_addressbar; border: 1px solid @my_border; border-radius: 10px; }
+#folnix-location, #folnix-search { background-color: @my_addressbar; border: 1px solid @my_border; border-radius: 2px; }
 #folnix-location:focus, #folnix-search:focus { border-color: @my_fg_dim; background-color: @my_addressbar; }
 #folnix-sidebar, #folnix-sidebar treeview.view { background-color: @my_surface; }
-#folnix-sidebar treeview.view:selected, #folnix-sidebar treeview.view:selected:focus { background-color: @my_selected; color: @my_fg; border-radius: 8px; }
-#folnix-notebook treeview.view:selected, #folnix-notebook treeview.view:selected:focus, #folnix-notebook2 treeview.view:selected, #folnix-notebook2 treeview.view:selected:focus { background-color: @my_selected; color: @my_fg; border-radius: 8px; }
-#folnix-notebook iconview:selected, #folnix-notebook iconview.cell:selected, #folnix-notebook2 iconview:selected, #folnix-notebook2 iconview.cell:selected { background-color: @my_selected; color: @my_fg; border-radius: 10px; }
-#folnix-notebook > header > tabs > tab, #folnix-notebook2 > header > tabs > tab { background-color: @my_hover; color: @my_fg_dim; border-radius: 8px; }
+#folnix-sidebar treeview.view:selected, #folnix-sidebar treeview.view:selected:focus { background-color: @my_selected; color: @my_fg; border-radius: 2px; }
+#folnix-notebook treeview.view:selected, #folnix-notebook treeview.view:selected:focus, #folnix-notebook2 treeview.view:selected, #folnix-notebook2 treeview.view:selected:focus { background-color: @my_selected; color: @my_fg; border-radius: 2px; }
+#folnix-notebook iconview:selected, #folnix-notebook iconview.cell:selected, #folnix-notebook2 iconview:selected, #folnix-notebook2 iconview.cell:selected { background-color: @my_selected; color: @my_fg; border-radius: 2px; }
+#folnix-notebook > header > tabs > tab, #folnix-notebook2 > header > tabs > tab { background-color: @my_hover; color: @my_fg_dim; border-radius: 2px; }
 #folnix-notebook > header > tabs > tab:checked, #folnix-notebook2 > header > tabs > tab:checked { background-color: @my_selected; color: @my_fg; }
 #folnix-notebook treeview.view header button, #folnix-notebook2 treeview.view header button { color: @my_fg_dim; border-bottom: 1px solid @my_border; }
 #folnix-statusbar { background-color: @my_surface; border-top: 1px solid @my_border; }
 #folnix-status, #folnix-disk-status { color: @my_fg_dim; }
 #folnix-disk-slider trough, #folnix-disk-slider block { border-radius: 9999px; }
-#folnix-transfer { background-color: @my_surface; border: 1px solid @my_border; border-radius: 10px; }
+#folnix-transfer { background-color: @my_surface; border: 1px solid @my_border; border-radius: 2px; }
 #folnix-search { border-radius: 9999px; }
 #rustfm-sidebar scrolledwindow, #rustfm-sidebar viewport, #rustfm-sidebar treeview.view, #folnix-sidebar scrolledwindow, #folnix-sidebar viewport, #folnix-sidebar stack, #folnix-sidebar .frame, #folnix-sidebar treeview.view { border: none; background-color: @my_surface; }
-iconview.view:selected { background-color: @my_selected; color: @my_fg; border-radius: 10px; }
+iconview.view:selected { background-color: @my_selected; color: @my_fg; border-radius: 2px; }

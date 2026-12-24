@@ -70,7 +70,7 @@ dialog .content {
 
 /* Rounded client-side window corners */
 window.csd {
-    border-radius: 10px;
+    border-radius: 2px;
 }
 
 window.csd.maximized,
@@ -115,7 +115,7 @@ headerbar button,
 .titlebar button {
     background-color: transparent;
     border-color: transparent;
-    border-radius: 8px;
+    border-radius: 2px;
 }
 
 /* Toolbars: 1px line separating them from the content below */
@@ -159,7 +159,7 @@ button,
     background-color: @my_surface_hi;
     color: @my_fg;
     border: 1px solid @my_border;
-    border-radius: 8px;
+    border-radius: 2px;
     padding: 5px 12px;
     min-height: 20px;
 }
@@ -229,7 +229,7 @@ spinbutton,
     background-color: @my_addressbar;
     color: @my_fg;
     border: 1px solid @my_border;
-    border-radius: 10px;
+    border-radius: 2px;
     padding: 5px 10px;
     caret-color: @my_fg;
 }
@@ -264,7 +264,7 @@ selection,
     background-color: @my_hover;
     color: @my_fg_dim;
     border: none;
-    border-radius: 8px;
+    border-radius: 2px;
     padding: 5px 10px;
     margin: 0 2px;
 }
@@ -308,6 +308,17 @@ sidebar {
 }
 
 .sidebar row,
+.navigation-sidebar row,
+placessidebar row,
+.sidebar list,
+.sidebar listview,
+.sidebar columnview,
+placessidebar list,
+placessidebar listview {
+    background-color: transparent;
+}
+
+.sidebar row,
 .sidebar list,
 .sidebar .list,
 .sidebar listview,
@@ -328,12 +339,19 @@ row:selected,
 .view:selected {
     background-color: @my_selected;
     color: @my_fg;
-    border-radius: 8px;
+    border-radius: 2px;
+}
+
+/* Labels inherit the row highlight; painting it again would put a tight card around the text. */
+row:selected label {
+    background-color: transparent;
+    color: @my_fg;
+    border-radius: 0;
 }
 
 .sidebar row,
 .navigation-sidebar row {
-    border-radius: 8px;
+    border-radius: 2px;
     margin: 1px 6px;
 }
 
@@ -393,7 +411,7 @@ button.model radio {
     margin-right: 8px;
     background-color: @my_base;
     border: 1px solid @my_fg_dim;
-    border-radius: 4px;
+    border-radius: 2px;
     min-width: 16px;
     min-height: 16px;
 }
@@ -459,7 +477,7 @@ popover,
     background-color: @my_surface;
     color: @my_fg;
     border: 1px solid @my_border;
-    border-radius: 10px;
+    border-radius: 2px;
     padding: 4px;
 }
 
@@ -469,7 +487,7 @@ menuitem,
 button.model {
     background-color: transparent;
     color: @my_fg;
-    border-radius: 6px;
+    border-radius: 2px;
     padding: 6px 10px;
 }
 
@@ -488,7 +506,7 @@ tooltip,
     background-color: @my_surface_hi;
     color: @my_fg;
     border: 1px solid @my_border;
-    border-radius: 8px;
+    border-radius: 2px;
     padding: 6px 8px;
 }
 
@@ -541,7 +559,31 @@ scrollbar slider:hover,
 frame,
 .frame {
     border: 1px solid @my_border;
-    border-radius: 8px;
+    border-radius: 2px;
+}
+
+/* File picker (browser open/save dialogs): top path bar as a flat surface bar
+   and the places sidebar without the generic frame outline it also inherits. */
+filechooser #pathbarbox {
+    background-color: @my_surface;
+    border-bottom: 1px solid @my_border;
+}
+filechooser #pathbarbox button box.horizontal > image {
+    margin-right: 6px;
+}
+.sidebar.frame,
+placessidebar,
+placessidebar.frame {
+    background-color: @my_surface;
+    color: @my_fg;
+    border: none;
+    border-right: 1px solid @my_border;
+    border-radius: 0;
+}
+placessidebar .frame {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
 }
 
 /* Status bar: bordered surface bar */

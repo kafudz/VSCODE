@@ -68,9 +68,9 @@ not local uncommitted changes.
 
 ## Design notes
 
-- GTK3 and GTK4 share one look: neutral grey palette, flat bars, rounded
-  corners (8px buttons, tabs and selections; 10px entries, menus and cards;
-  pill scrollbars, scales and switches), tab strips as rounded chips, no accent
+- GTK3 and GTK4 share one look: neutral grey palette, flat bars, 2px corners
+  on controls (buttons, tabs, selections, entries, menus and cards; pill
+  scrollbars, scales and switches), tab strips as rounded chips, no accent
   underline on focus. The accent colour is kept only for progress, switches,
   checks and links. GTK2 gets the same palette and flatness, but corners stay
   square (GTK2 needs a theme engine for rounding). GTK4 menu items are
@@ -104,6 +104,10 @@ not local uncommitted changes.
   adjacent tabs get a 1px `border-left` separator. The rule is scoped to
   `window.background.chromium notebook > header > tabs > tab`; native
   notebooks are unaffected. Restart the browser to apply.
+- File choosers get a flat surface-coloured path bar and places sidebar (no
+  frame outline around the sidebar). Tree-view cells stay square so a selected
+  row is one continuous band rather than per-column rounded fragments; this is
+  most visible in the GTK3 file chooser opened by browsers.
 
 ## RustFM and Folnix
 
@@ -180,8 +184,8 @@ scripts/check.py        # from the repository root
 Verifies CSS/rc syntax (well-formed declarations, known property names, no
 colour literals outside the palette), that every `@colour` is defined, that
 dark and light stay structurally identical, that the active copies match the
-dark variant, that `border-radius` values are well formed,
-that the RustFM selectors are present in both GTK3 variants, that
-`index.theme` names its directory, and that `switch-mode.sh` and `PKGBUILD`
-parse. It does not render anything; check visual changes in a real GTK
-session.
+dark variant, that `border-radius` values are 0, 2px or intentional
+pill/circle values (9999px, 50%), that the RustFM selectors are present in both
+GTK3 variants, that `index.theme` names its directory, and that
+`switch-mode.sh` and `PKGBUILD` parse. It does not render anything; check
+visual changes in a real GTK session.
