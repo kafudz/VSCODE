@@ -1,7 +1,7 @@
 # Maintainer: kafudz <kafudz@users.noreply.github.com>
 
-pkgname=mytheme-gtk-theme-git
-pkgver=r4.dd32a15
+pkgname=mytheme-gtk
+pkgver=1.0.0
 pkgrel=1
 pkgdesc='Minimal GTK2/GTK3/GTK4 theme with dark and light variants (MyTheme, MyTheme-Light)'
 arch=('any')
@@ -9,23 +9,18 @@ url='https://github.com/kafudz/VSCODE'
 # The repository ships no LICENSE file yet; replace this once one is added.
 license=('custom')
 makedepends=('git' 'python')
-provides=("${pkgname%-git}")
-conflicts=("${pkgname%-git}")
-source=("$pkgname::git+$url.git")
+provides=("mytheme-gtk-theme")
+conflicts=("mytheme-gtk-theme" "mytheme-gtk-theme-git")
+source=("$pkgname-$pkgver::git+$url.git#tag=mytheme-gtk-$pkgver")
 sha256sums=('SKIP')
 
-pkgver() {
-    cd "$pkgname"
-    printf 'r%s.%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
-}
-
 check() {
-    cd "$pkgname"
+    cd "$pkgname-$pkgver"
     python scripts/check.py MyTheme
 }
 
 package() {
-    cd "$pkgname/MyTheme"
+    cd "$pkgname-$pkgver/MyTheme"
 
     # GTK picks gtk-dark.css over gtk.css when a dark preference is set, and
     # gtkrc is the only file GTK2 reads. To avoid any dependency on which

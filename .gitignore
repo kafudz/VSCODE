@@ -2,5 +2,6 @@
 /src/
 /pkg/
 /mytheme-gtk-theme-git/
+/mytheme-gtk-*/
 *.pkg.tar*
 *.log

@@ -45,7 +45,7 @@ Restart running GTK applications afterwards; GTK2/GTK3 do not hot-reload
 
 ## Arch Linux
 
-`PKGBUILD` (repository root) builds `mytheme-gtk-theme-git`:
+`PKGBUILD` (repository root) builds `mytheme-gtk`:
 
 ```sh
 makepkg -si
@@ -57,7 +57,7 @@ It installs two themes into `/usr/share/themes`: `MyTheme` (dark) and
 package never writes into your home directory. libadwaita apps ignore the theme
 name, so for those copy the stylesheet yourself, e.g.
 `cp /usr/share/themes/MyTheme/gtk-4.0/gtk.css ~/.config/gtk-4.0/gtk.css`.
-Settings templates are in `/usr/share/doc/mytheme-gtk-theme-git/examples/`.
+Settings templates are in `/usr/share/doc/mytheme-gtk/examples/`.
 
 `switch-mode.sh` is not packaged: it writes into the theme directory, which is
 read-only under `/usr`. A copy in `~/.themes/MyTheme` takes precedence over the
