@@ -153,14 +153,14 @@ over the colour they sit on):
 | `my_scroll` / `my_scroll_hover` (scrollbar thumb) | `#30353b` / `#474e57` | `#c5cad1` / `#9aa1aa` |
 | `my_fg` | `#e4e7eb` | `#1a1d21` |
 | `my_fg_dim` | `#8a9199` | `#666d75` |
-| `my_accent` | `#fab283` | `#c9a227` |
+| `my_accent` | `#2dd4bf` | `#0f766e` |
 | `my_selected` (rows, tabs, sidebar) | `rgba(150,175,215,0.14)` | `rgba(40,60,90,0.09)` |
 | `my_success` / `my_warning` / `my_error` | `#12c905` / `#fcd53a` / `#fc533a` | `#0a8f00` / `#9a7400` / `#c0261a` |
 
 The dark palette is built around `#121314`: every other dark colour is the same
 cool blue-grey hue (about 210 degrees) lifted in small lightness steps, with a
-blue-tinted translucent overlay for hover and selection. The warm peach accent
-sits opposite it on the colour wheel, so it stands out on the cool greys.
+blue-tinted translucent overlay for hover and selection. The bright teal accent
+stands out cleanly against the cool greys in both variants.
 
 GTK2 notes: GTK2 rc files cannot use alpha, so the selection colour and the
 button/menu hover and pressed colours are the translucent tints pre-blended over

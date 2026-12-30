@@ -31,10 +31,10 @@ style "mytheme-default" {
   xthickness = 1
   ythickness = 1
 
-  GtkWidget::cursor-color           = "#fab283"
+  GtkWidget::cursor-color           = "#2dd4bf"
   GtkWidget::secondary-cursor-color = "#8a9199"
-  GtkWidget::link-color             = "#fab283"
-  GtkWidget::visited-link-color     = "#fab283"
+  GtkWidget::link-color             = "#2dd4bf"
+  GtkWidget::visited-link-color     = "#2dd4bf"
 }
 
 style "mytheme-button" = "mytheme-default" {
@@ -96,7 +96,7 @@ style "mytheme-scrollbar" = "mytheme-default" {
 }
 
 style "mytheme-progress" = "mytheme-default" {
-  bg[SELECTED] = "#fab283"
+  bg[SELECTED] = "#2dd4bf"
   fg[SELECTED] = "#121314"
 }
 
