@@ -153,7 +153,7 @@ over the colour they sit on):
 | `my_scroll` / `my_scroll_hover` (scrollbar thumb) | `#30353b` / `#474e57` | `#c5cad1` / `#9aa1aa` |
 | `my_fg` | `#e4e7eb` | `#1a1d21` |
 | `my_fg_dim` | `#8a9199` | `#666d75` |
-| `my_accent` | `#2dd4bf` | `#0f766e` |
+| `my_accent` | `#0d9488` | `#0f766e` |
 | `my_selected` (rows, tabs, sidebar) | `rgba(150,175,215,0.14)` | `rgba(40,60,90,0.09)` |
 | `my_success` / `my_warning` / `my_error` | `#12c905` / `#fcd53a` / `#fc533a` | `#0a8f00` / `#9a7400` / `#c0261a` |
 

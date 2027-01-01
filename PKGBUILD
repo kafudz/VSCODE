@@ -1,7 +1,7 @@
 # Maintainer: kafudz <kafudz@users.noreply.github.com>
 
 pkgname=mytheme-gtk
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc='Minimal GTK2/GTK3/GTK4 theme with dark and light variants (MyTheme, MyTheme-Light)'
 arch=('any')
